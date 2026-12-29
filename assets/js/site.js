@@ -25,12 +25,12 @@
   window.matchMedia('(min-width:861px)').addEventListener('change', function () { setMenu(false); });
 
   /* Scorrimento: barra, testata, parallasse */
-  var bar = $('.progress'), heroBg = $('.hero-bg'), wides = $$('.wide'), queued = false;
+  var ready0 = false, bar = $('.progress'), heroBg = $('.hero-bg'), wides = $$('.wide'), queued = false;
   function onScroll() {
     queued = false;
     var y = window.scrollY, vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
     bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
-    head.classList.toggle('solid', y > 40);
+    head.classList.toggle('solid', y > 40); document.body.classList.toggle('past', y > vh * .7); if (ready0) scenes();
     if (calm) return;
     if (heroBg && y < vh * 1.2) heroBg.style.transform = 'translateY(' + y * .3 + 'px) scale(' + (1 + y / vh * .08) + ')';
     wides.forEach(function (w) { var r = w.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) w.firstElementChild.style.transform = 'translateY(' + (r.top + r.height / 2 - vh / 2) * -.12 + 'px)'; });
@@ -38,8 +38,62 @@
   window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  /* Titoli che entrano parola per parola */
+  $$('.split').forEach(function (h) {
+    var i = 0; h.innerHTML = h.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w"><span style="--i:' + (i++) + '">' + w + '</span></span>'; }).join(' ');
+  });
+
+  /* Frase che si accende e nomi che corrono con lo scorrimento */
+  var say = $('.say p'), words = [], runs = $$('.names p');
+  if (say) { say.innerHTML = say.textContent.trim().split(/\s+/).map(function (w) { return '<span>' + w + '</span>'; }).join(' '); words = $$('span', say); }
+  function scenes() {
+    var vh = window.innerHeight;
+    if (say) { var r = say.getBoundingClientRect(), p = (vh * .85 - r.top) / (vh * .45 + r.height * .4); words.forEach(function (w, i) { w.classList.toggle('lit', calm || p * words.length > i); }); }
+    if (!calm) runs.forEach(function (n, i) { var q = n.parentNode.getBoundingClientRect(); if (q.bottom > -80 && q.top < vh + 80) n.style.setProperty('--sx', (i % 2 ? 1 : -1) * (vh - q.top) * .3 + 'px'); });
+  }
+
+  /* Elementi spenti ai bordi, accesi al centro dello schermo */
+  if ('IntersectionObserver' in window) {
+    var lit = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('lit', e.isIntersecting); }); }, { rootMargin: '-18% 0px -18% 0px', threshold: .25 });
+    $$('.grid .work').forEach(function (w) { lit.observe(w); });
+    var float = $('.float'), con = $('#contact');
+    if (float && con) new IntersectionObserver(function (e) { float.classList.toggle('away', e[0].isIntersecting); }, { threshold: .02 }).observe(con);
+  }
+
+  /* Inclinazione delle copertine e pulsanti magnetici, solo con il mouse */
+  if (!calm && window.matchMedia('(hover:hover)').matches) {
+    $$('.work a, .feature .cover').forEach(function (a) {
+      var p = $('.pic', a) || a;
+      a.addEventListener('pointermove', function (e) { var r = a.getBoundingClientRect(); p.style.transform = 'perspective(700px) rotateY(' + ((e.clientX - r.left) / r.width - .5) * 16 + 'deg) rotateX(' + ((e.clientY - r.top) / r.height - .5) * -14 + 'deg) scale(1.03)'; });
+      a.addEventListener('pointerleave', function () { p.style.transform = ''; });
+    });
+    $$('.btn').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) { b.style.translate = (e.offsetX - b.offsetWidth / 2) * .12 + 'px ' + (e.offsetY - b.offsetHeight / 2) * .2 + 'px'; });
+      b.addEventListener('pointerleave', function () { b.style.translate = ''; });
+    });
+  }
+
+  /* Cenere sospesa nell'aria */
+  (function () {
+    var c = $('.ash'); if (!c || calm) return;
+    var x = c.getContext('2d'), w, h, ps = [], small = window.innerWidth < 700, lastY = window.scrollY;
+    function size() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
+    size(); window.addEventListener('resize', function () { if (window.innerWidth !== w) size(); });
+    for (var i = 0; i < (small ? 22 : 52); i++) ps.push({ x: Math.random() * w, y: Math.random() * h, r: .5 + Math.random() * 1.5, v: .1 + Math.random() * .4, s: Math.random() * 6.3, g: Math.random() < .3 });
+    (function f(t) {
+      requestAnimationFrame(f); if (document.hidden) return;
+      var dy = (window.scrollY - lastY) * .12; lastY = window.scrollY; x.clearRect(0, 0, w, h);
+      ps.forEach(function (p) {
+        p.y -= p.v * (1 + (amp || 0) * 5) + dy * p.r; p.x += Math.sin(t / 1900 + p.s) * .25;
+        if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; } if (p.y > h + 6) p.y = -4;
+        x.globalAlpha = Math.min(1, .16 + .24 * Math.abs(Math.sin(t / 1300 + p.s)) + (amp || 0) * .3); x.fillStyle = p.g ? '#7fd934' : '#c8cfd0';
+        x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.3); x.fill();
+      });
+    })(0);
+  })();
+
   /* Comparsa degli elementi */
-  var rv = $$('.rv');
+  var rv = $$('.rv, .split');
   if ('IntersectionObserver' in window) {
     var seen = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
@@ -72,137 +126,153 @@
     c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); });
   });
 
-  /* Confronto prima / dopo */
+  ready0 = true; scenes();
+
+  /* Bagliore di fondo che segue la musica */
+  var root = document.documentElement, amp = 0, ampTo = 0;
+  function pulse(v) { ampTo = v; }
+  if (!calm) (function f() { if (Math.abs(ampTo - amp) > .004) { amp += (ampTo - amp) * .12; root.style.setProperty('--amp', amp.toFixed(3)); } requestAnimationFrame(f); })();
+
+  /* Motore audio. Le tracce di un gruppo stanno in memoria e partono nello stesso istante:
+     A/B, Solo e Mute cambiano solo i volumi, quindi non c'e' niente da risincronizzare. */
+  var AC = null, Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  function audio() {
+    if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); try { navigator.audioSession.type = 'playback'; } catch (e) {} }
+    if (AC.state !== 'running') AC.resume();
+    return AC;
+  }
+  function decode(url, rate) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.arrayBuffer(); })
+      .then(function (b) { return new Promise(function (ok, no) { new Offline(2, 1, rate).decodeAudioData(b, ok, no); }); });
+  }
+  function Rig() { this.bufs = []; this.vol = []; this.now = null; this.zero = 0; }
+  Rig.prototype.start = function (off) {
+    this.halt(); var c = audio(), at = c.currentTime + .02, me = this, out = c.createGain();
+    out.gain.setValueAtTime(0, at); out.gain.linearRampToValueAtTime(1, at + .02); out.connect(c.destination);
+    this.now = { out: out, parts: this.bufs.map(function (b, i) {
+      if (!b) return null; var n = c.createBufferSource(), g = c.createGain(); n.buffer = b; g.gain.value = me.vol[i] || 0; n.connect(g); g.connect(out); n.start(at, Math.min(off, b.duration)); return { n: n, g: g };
+    }) };
+    this.zero = at - off;
+  };
+  Rig.prototype.halt = function () {
+    var o = this.now, c = AC; if (!o) return; this.now = null; var t = c.currentTime;
+    o.out.gain.cancelScheduledValues(t); o.out.gain.setTargetAtTime(0, t, .008);
+    o.parts.forEach(function (p) { if (p) try { p.n.stop(t + .06); } catch (e) {} });
+    setTimeout(function () { o.out.disconnect(); }, 200);
+  };
+  Rig.prototype.level = function (i, v) { this.vol[i] = v; var p = this.now && this.now.parts[i]; if (p) p.g.gain.setTargetAtTime(v, AC.currentTime, .015); };
+  Rig.prototype.time = function () { return Math.max(0, AC.currentTime - this.zero); };
+
+  /* Confronto prima / dopo. La posizione cambia solo con un tocco secco, mai scorrendo la pagina. */
   var deck = $('#deck');
   if (deck) (function () {
-    var data = JSON.parse($('#deck-data').textContent);
-    var raw = new Audio(), fin = new Audio(), all = [raw, fin];
-    var canvas = $('canvas', deck), ctx = canvas.getContext('2d'), range = $('input', deck);
-    var play = $('.play', deck), time = $('.time', deck), tracks = $$('.tracks button', deck), ab = $$('.ab button', deck);
-    var cur = 0, mode = 'final', playing = false, drag = false, grow = calm ? 1 : 0, abBox = $('.ab', deck);
-    all.forEach(function (a) { a.preload = 'none'; });
-
+    var data = JSON.parse($('#deck-data').textContent), rig = new Rig();
+    var wave = $('.wave', deck), canvas = $('canvas', deck), ctx = canvas.getContext('2d'), play = $('.play', deck), time = $('.time', deck), name = $('.now', deck);
+    var tracks = $$('.tracks button', deck), abBox = $('.ab', deck), ab = $$('button', abBox);
+    var cur = 0, playing = false, want = false, sec = 0, grow = calm ? 1 : 0, morph = 1, mode = 'final', job = null;
     function draw() {
-      var d = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
-      if (canvas.width !== Math.round(w * d)) { canvas.width = w * d; canvas.height = h * d; }
+      var d = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight, t = data[cur], pos = sec / t.len;
+      if (canvas.width !== Math.round(w * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
       ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, w, h);
-      var t = data[cur], n = Math.min(220, Math.floor(w / 4)), step = w / n, pos = Number(range.value) / 1000;
-      var up = Math.max.apply(0, t.raw), down = Math.max.apply(0, t.final), unit = (h - 4) / (up + down), mid = up * unit + 2;
+      var n = Math.min(220, Math.floor(w / 5)), st = w / n;
       for (var i = 0; i < n; i++) {
-        var k = Math.floor(i * 220 / n), done = i / n <= pos;
-        [['raw', -1], ['final', 1]].forEach(function (s) {
-          var v = Math.max(2, t[s[0]][k] * unit * Math.min(1, Math.max(0, grow * 2 - i / n)));
-          ctx.fillStyle = s[0] === mode ? (done && pos > 0 ? '#86e23a' : '#e9ecdf') : '#3f484b';
-          ctx.fillRect(i * step, s[1] < 0 ? mid - 1 - v : mid + 1, Math.max(1.5, step - 1.6), v);
-        });
+        var k = Math.floor(i * 220 / n), v = t.pre[k] + (t.post[k] - t.pre[k]) * morph;
+        v = Math.max(2, v / 100 * h * Math.min(1, Math.max(0, grow * 2 - i / n)));
+        ctx.fillStyle = pos > 0 && i / n <= pos ? '#7fd934' : '#5b6461'; ctx.fillRect(i * st, (h - v) / 2, 2.4, v);
       }
+      time.textContent = clock(sec) + ' / ' + clock(t.len); wave.setAttribute('aria-valuenow', Math.round(pos * 100)); wave.setAttribute('aria-valuetext', clock(sec));
     }
-    function intro() {
-      if (calm) { grow = 1; return draw(); }
-      var t0 = performance.now(); (function f(t) { grow = Math.min(1, Math.max(.01, (t - t0) / 1100)); draw(); if (grow < 1) requestAnimationFrame(f); })(t0);
+    function ease(from, to, ms, set) { if (calm) { set(to); return draw(); } var t0 = performance.now(); (function f(t) { var p = Math.min(1, Math.max(0, (t - t0) / ms)); set(from + (to - from) * (1 - Math.pow(1 - p, 3))); draw(); if (p < 1) requestAnimationFrame(f); })(t0); }
+    function ui() { var on = playing || want; play.classList.toggle('on', on); play.classList.toggle('wait', want && !playing); deck.classList.toggle('live', playing); play.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
+    function prep() {
+      if (job) return job; var i = cur, src = data[i].src, rate = 48000;
+      job = Promise.all([decode(src + '-pre.m4a', rate), decode(src + '-post.m4a', rate)]).then(function (b) { if (i !== cur) return; rig.bufs = b; if (want) go(); });
+      job.catch(function () { if (i !== cur) return; job = null; want = false; ui(); time.textContent = 'Audio not loaded. Press play to try again.'; });
+      return job;
+    }
+    function go() { want = false; playing = true; ui(); rig.start(sec); requestAnimationFrame(tick); }
+    function stop() { want = false; if (playing) { playing = false; rig.halt(); pulse(0); } ui(); }
+    stopOthers.push(stop);
+    function start() { solo(stop); audio(); want = true; ui(); if (rig.bufs.length) go(); else prep(); }
+    function tick() {
+      if (!playing) return; sec = rig.time();
+      if (sec >= data[cur].len) { stop(); sec = 0; return draw(); }
+      pulse(data[cur][mode === 'raw' ? 'pre' : 'post'][Math.min(219, Math.floor(sec / data[cur].len * 220))] / 100); draw(); requestAnimationFrame(tick);
     }
     function setMode(m) {
-      mode = m; raw.muted = m !== 'raw'; fin.muted = m !== 'final';
-      press(ab, ab.filter(function (b) { return b.dataset.mode === m; })[0]); abBox.classList.toggle('b', m === 'final'); draw();
+      mode = m; name.textContent = m === 'raw' ? 'Raw recording' : 'Finished master'; rig.level(0, m === 'raw' ? 1 : 0); rig.level(1, m === 'raw' ? 0 : 1);
+      press(ab, ab.filter(function (b) { return b.dataset.mode === m; })[0]); abBox.classList.toggle('b', m === 'final');
+      ease(morph, m === 'final' ? 1 : 0, 450, function (v) { morph = v; });
     }
-    function ui() {
-      play.classList.toggle('on', playing); play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-    }
-    function stop() { if (!playing) return; playing = false; all.forEach(function (a) { a.pause(); }); ui(); }
-    stopOthers.push(stop);
-    function start() {
-      solo(stop); playing = true; ui(); raw.currentTime = fin.currentTime;
-      all.forEach(function (a) { a.play().catch(function () { stop(); }); });
-      requestAnimationFrame(tick);
-    }
-    function tick() {
-      if (!playing) return;
-      if (fin.duration && !drag) range.value = fin.currentTime / fin.duration * 1000;
-      time.textContent = clock(fin.currentTime) + ' / ' + clock(fin.duration || data[cur].length);
-      if (Math.abs(raw.currentTime - fin.currentTime) > .08 && !raw.seeking && raw.readyState > 1 && fin.readyState > 1) raw.currentTime = fin.currentTime;
-      draw(); requestAnimationFrame(tick);
-    }
+    function seek(t) { sec = Math.min(data[cur].len - .2, Math.max(0, t)); if (playing) rig.start(sec); draw(); }
     function load(i) {
-      var was = playing; stop(); cur = i;
-      raw.src = data[i].src + 'pre.mp3'; fin.src = data[i].src + 'post.mp3';
-      range.value = 0; time.textContent = '0:00 / ' + clock(data[i].length); press(tracks, tracks[i]); setMode(mode); if (grow) intro();
+      var was = playing || want; stop(); cur = i; sec = 0; job = null; rig.bufs = [];
+      press(tracks, tracks[i]);
+      if (grow) ease(0, 1, 900, function (v) { grow = v; }); else draw();
       if (was) start();
     }
-    fin.addEventListener('ended', function () { stop(); all.forEach(function (a) { a.currentTime = 0; }); range.value = 0; draw(); });
-    play.addEventListener('click', function () { playing ? stop() : start(); });
+    play.addEventListener('click', function () { playing || want ? stop() : start(); });
     ab.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
     tracks.forEach(function (b, i) { b.addEventListener('click', function () { if (i !== cur) load(i); }); });
-    range.addEventListener('input', function () { drag = true; draw(); });
-    range.addEventListener('change', function () {
-      drag = false; var len = fin.duration || data[cur].length, t = range.value / 1000 * len;
-      if (!playing) start();
-      var go = function () { all.forEach(function (a) { a.currentTime = t; }); };
-      fin.readyState ? go() : fin.addEventListener('loadedmetadata', go, { once: true });
-    });
-    load(0);
-    window.addEventListener('resize', draw);
+    wave.addEventListener('click', function (e) { var r = wave.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * data[cur].len); });
+    wave.addEventListener('keydown', function (e) { var k = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key]; if (k) { e.preventDefault(); seek(sec + k); } });
+    load(0); setMode('final'); window.addEventListener('resize', draw);
     if ('IntersectionObserver' in window) {
-      var o = new IntersectionObserver(function (e) {
-        if (!e[0].isIntersecting) return; o.disconnect(); intro();
-        all.forEach(function (a) { a.preload = 'auto'; if (!playing && !a.readyState) a.load(); });
-      }, { threshold: .4 });
-      o.observe($('.wave', deck));
-    } else intro();
+      var o = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; o.disconnect(); if (!grow) ease(0, 1, 1200, function (v) { grow = v; }); prep(); }, { threshold: .4 }); o.observe(deck);
+    } else { grow = 1; draw(); }
   })();
 
-  /* Video con mixer: Solo e Mute su ogni traccia.
-     A mixer neutro suona il mix completo dentro al video; appena si tocca S o M suonano le tracce separate. */
+  /* Video con Solo e Mute. Finche' non si tocca il mixer suona il mix dentro al video.
+     Poi l'audio passa al motore qui sopra ed e' l'immagine, muta, a seguire il suono. */
   $$('.console').forEach(function (box) {
-    var v = $('video', box), rows = $$('.lane-row', box), orig = $('.orig', box);
-    var stop = function () { v.pause(); };
-    stopOthers.push(stop);
-    v.addEventListener('play', function () { solo(stop); });
+    var v = $('video', box), rows = $$('.lane-row', box), orig = $('.orig', box), stop = function () { v.pause(); };
+    stopOthers.push(stop); v.addEventListener('play', function () { solo(stop); });
     if (!rows.length) return;
-    var peaks = JSON.parse($('script', box).textContent), isOrig = false, len = +box.dataset.len;
-    var ch = rows.map(function (r) {
-      var a = new Audio(r.dataset.src); a.preload = 'none';
-      return { row: r, a: a, s: $('.s', r), m: $('.m', r), solo: false, mute: false, p: peaks[r.dataset.k], cv: $('canvas', r), rg: $('input', r) };
-    });
-    var oa = new Audio(box.dataset.orig); oa.preload = 'none';
-    function neutral() { return !ch.some(function (c) { return c.solo || c.mute; }); }
+    var peaks = JSON.parse($('script', box).textContent), len = +box.dataset.len, rig = new Rig(), isOrig = false, on = false, busy = null, busyO = null;
+    var rate = window.innerWidth < 900 ? 32000 : 44100;
+    var ch = rows.map(function (r) { return { row: r, s: $('.s', r), m: $('.m', r), solo: false, mute: false, p: peaks[r.dataset.k], cv: $('canvas', r) }; });
     function heard(c) { return !isOrig && !c.mute && (!ch.some(function (x) { return x.solo; }) || c.solo); }
-    function sync(a) { if (Math.abs(a.currentTime - v.currentTime) > .08 && !a.seeking) a.currentTime = v.currentTime; }
+    function run() { if (on && !v.paused && !v.ended && !v.seeking && v.readyState > 2) rig.start(v.currentTime); }
+    function engage() {
+      if (!busy) {
+        box.classList.add('wait');
+        busy = Promise.all(rows.map(function (r) { return decode(r.dataset.src, rate); })).then(function (b) { rig.bufs[0] = b[0]; rig.bufs[1] = b[1]; rig.bufs[2] = b[2]; on = true; v.muted = true; box.classList.add('own'); box.classList.remove('wait'); run(); });
+        busy.catch(function () { busy = null; box.classList.remove('wait'); ch.forEach(function (c) { c.solo = c.mute = false; }); isOrig = false; apply(); });
+      }
+      if (isOrig && !busyO) { box.classList.add('wait'); busyO = Promise.all([decode(box.dataset.orig, rate), busy]).then(function (b) { rig.bufs[3] = b[0]; box.classList.remove('wait'); apply(); run(); }); busyO.catch(function () { busyO = null; isOrig = false; box.classList.remove('wait'); apply(); }); }
+    }
     function apply() {
-      var own = neutral() && !isOrig; v.muted = !own;
-      ch.map(function (c) { return [c.a, !own && heard(c)]; }).concat([[oa, isOrig]]).forEach(function (x) {
-        if (x[1] && !v.paused && !v.ended) { sync(x[0]); if (x[0].paused) x[0].play().catch(function () {}); } else x[0].pause();
-      });
-      ch.forEach(function (c) { c.s.setAttribute('aria-pressed', String(c.solo)); c.m.setAttribute('aria-pressed', String(c.mute)); c.row.classList.toggle('off', !heard(c)); });
-      orig.setAttribute('aria-pressed', String(isOrig)); draw();
+      var swap = isOrig && !!rig.bufs[3], any = ch.some(function (x) { return x.solo; });
+      ch.forEach(function (c, i) { rig.level(i, !swap && !c.mute && (!any || c.solo) ? 1 : 0); c.s.setAttribute('aria-pressed', String(c.solo)); c.m.setAttribute('aria-pressed', String(c.mute)); c.row.classList.toggle('off', !heard(c)); });
+      rig.level(3, swap ? 1 : 0); orig.setAttribute('aria-pressed', String(isOrig)); draw();
     }
     function draw() {
       var d = window.devicePixelRatio || 1, pos = v.currentTime / (v.duration || len);
       ch.forEach(function (c) {
-        var w = c.cv.clientWidth, h = c.cv.clientHeight, x = c.cv.getContext('2d');
+        var w = c.cv.clientWidth, h = c.cv.clientHeight, x = c.cv.getContext('2d'); if (!w) return;
         if (c.cv.width !== Math.round(w * d)) { c.cv.width = Math.round(w * d); c.cv.height = Math.round(h * d); }
         x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
-        var n = Math.min(260, Math.floor(w / 4)), st = w / n, on = heard(c);
-        for (var i = 0; i < n; i++) {
-          var b = Math.max(2, c.p[Math.floor(i * 260 / n)] / 100 * h);
-          x.fillStyle = !on ? '#40494c' : i / n <= pos && pos > 0 ? '#86e23a' : '#7d888b'; x.fillRect(i * st, (h - b) / 2, Math.max(1.5, st - 1.6), b);
-        }
-        if (pos > 0) { x.fillStyle = '#fdfbe8'; x.fillRect(pos * w, 0, 2, h); }
-        if (document.activeElement !== c.rg) c.rg.value = pos * 1000;
+        var n = Math.min(260, Math.floor(w / 4)), st = w / n, ok = heard(c);
+        for (var i = 0; i < n; i++) { var b = Math.max(1.5, c.p[Math.floor(i * 260 / n)] / 100 * h); x.fillStyle = !ok ? '#2a302e' : pos > 0 && i / n <= pos ? '#7fd934' : '#5b6461'; x.fillRect(i * st, (h - b) / 2, 1.9, b); }
       });
     }
-    function loop() { if (v.paused || v.ended) return; ch.forEach(function (c) { if (!c.a.paused) sync(c.a); }); if (!oa.paused) sync(oa); draw(); requestAnimationFrame(loop); }
-    function wake() { if (v.paused) v.play().catch(function () {}); }
+    function loop() {
+      if (v.paused || v.ended) return;
+      if (on && rig.now && !v.seeking) { var gap = rig.time() - (AC.outputLatency || AC.baseLatency || 0) - v.currentTime; if (Math.abs(gap) > .7) rig.start(v.currentTime); else v.playbackRate = Math.abs(gap) < .02 ? 1 : 1 + Math.max(-.12, Math.min(.12, gap * .7)); }
+      var k = Math.min(259, Math.floor(v.currentTime / (v.duration || len) * 260));
+      pulse(isOrig ? .4 : Math.max.apply(0, ch.map(function (c) { return heard(c) ? c.p[k] / 100 : 0; }))); draw(); requestAnimationFrame(loop);
+    }
+    function touch(play) { audio(); engage(); apply(); if (play && v.paused) v.play().catch(function () {}); }
     ch.forEach(function (c) {
-      c.s.addEventListener('click', function () { isOrig = false; c.solo = !c.solo; if (c.solo) c.mute = false; wake(); apply(); });
-      c.m.addEventListener('click', function () { isOrig = false; c.mute = !c.mute; if (c.mute) c.solo = false; apply(); });
-      c.rg.addEventListener('input', function () { var t = c.rg.value / 1000 * (v.duration || len); if (v.readyState) v.currentTime = t; else { v.addEventListener('loadedmetadata', function () { v.currentTime = t; }, { once: true }); v.preload = 'metadata'; v.load(); } });
+      c.s.addEventListener('click', function () { isOrig = false; c.solo = !c.solo; if (c.solo) c.mute = false; touch(true); });
+      c.m.addEventListener('click', function () { isOrig = false; c.mute = !c.mute; if (c.mute) c.solo = false; touch(false); });
     });
-    orig.addEventListener('click', function () { isOrig = !isOrig; if (isOrig) wake(); apply(); });
-    v.addEventListener('playing', function () { apply(); requestAnimationFrame(loop); });
-    ['pause', 'ended', 'waiting'].forEach(function (e) { v.addEventListener(e, function () { ch.forEach(function (c) { c.a.pause(); }); oa.pause(); draw(); }); });
-    v.addEventListener('seeked', function () { apply(); });
+    orig.addEventListener('click', function () { isOrig = !isOrig; touch(isOrig); });
+    v.addEventListener('playing', function () { if (!rig.now) run(); requestAnimationFrame(loop); });
+    ['pause', 'ended', 'waiting', 'seeking'].forEach(function (e) { v.addEventListener(e, function () { rig.halt(); v.playbackRate = 1; if (e !== 'seeking') pulse(0); draw(); }); });
+    v.addEventListener('seeked', function () { run(); draw(); });
+    v.addEventListener('volumechange', function () { if (on && !v.muted) v.muted = true; });
     window.addEventListener('resize', draw); draw();
-    if ('IntersectionObserver' in window) { var o = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; o.disconnect(); ch.forEach(function (c) { c.a.preload = 'auto'; if (c.a.paused) c.a.load(); }); }, { threshold: .3 }); o.observe(box); }
   });
 
   /* Recensioni */
