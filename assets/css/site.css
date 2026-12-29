@@ -277,3 +277,4 @@ main{overflow-x:clip}
 @media(max-width:700px){.reel-head{grid-template-columns:1fr}}
 @media(max-width:640px){.tracks{flex-wrap:nowrap;justify-content:space-between;gap:.6rem;font-size:.93rem}.tracks button{white-space:nowrap}}
 @media(max-width:860px){.float{left:auto;min-height:3rem;padding:.6rem 1.35rem;font-size:.98rem}}
+.hero h1,.hero h1 *{text-shadow:none!important;filter:none!important}
