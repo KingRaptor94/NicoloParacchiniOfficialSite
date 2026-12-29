@@ -1,0 +1,15 @@
+html { scroll-behavior: smooth; }
+#contact, #ab-comparison, #music-service, #game-audio-service, .portfolio-project { scroll-margin-top: 100px; }
+.hero-copy { padding: 1.5rem 0 2rem; }
+.hero-line { margin: 0 0 .35rem; font-size: 1.5rem; font-weight: 700; color: #fff; }
+.hero-facts { margin-bottom: 1.25rem; color: #cfd3d6; }
+.hero-links { margin: 0; }
+.hero-links .btn { margin: .35rem; }
+.released-games { margin: 2rem auto 0; max-width: 900px; text-align: center; }
+.released-games h3 { font-size: 1.35rem; margin-bottom: .25rem; }
+.released-games ul { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.released-games a { display: block; padding: .55rem 1rem; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; color: #fff; }
+.released-games a:hover, .released-games a:focus { border-color: #5cb81f; text-decoration: none; }
+.released-games span { color: #b9bec2; }
+@media (max-width: 575px) { .hero-line { font-size: 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

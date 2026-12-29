@@ -6,15 +6,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta name="description" content="Nicolò Paracchini Website" />
-    <title>Home - Nicolò Paracchini</title>
+    <meta name="description" content="Mixing and mastering for metal bands, podcast production, and game audio with Wwise and Unreal Engine. Based in Italy, working remotely.">
+    <title>Nicolò Paracchini | Audio Engineer &amp; Technical Sound Designer</title>
+    <link rel="canonical" href="https://nicoloparacchini.it/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Nicolò Paracchini | Audio Engineer &amp; Technical Sound Designer">
+    <meta property="og:description" content="Mixing and mastering for metal bands, podcast production, and game audio with Wwise and Unreal Engine. Based in Italy, working remotely.">
+    <meta property="og:url" content="https://nicoloparacchini.it/">
+    <meta property="og:image" content="https://nicoloparacchini.it/assets/img/opt/share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:300,400,600,700,800,900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/main.min.css">
     <link rel="stylesheet" href="assets/css/rtl.css">
+    <link rel="stylesheet" href="assets/css/site.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/custom.css">
 </head>
 
 <script>
@@ -35,33 +41,6 @@
         });
     });
 </script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // seleziona tutti i link che puntano a #contact
-        var contactLinks = document.querySelectorAll('a[href="#contact"]');
-
-        contactLinks.forEach(function (link) {
-            link.addEventListener('click', function (e) {
-                e.preventDefault();
-
-                // breakpoint: sotto 768px = mobile
-                var isMobile = window.innerWidth < 768;
-
-                var targetId = isMobile ? 'contact' : 'testimonials';
-                var targetEl = document.getElementById(targetId);
-
-                if (targetEl) {
-                    targetEl.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    });
-</script>
-
-
 <body id="top">
     <div class="nav-main fixed-top-custom">
         <div class="container">
@@ -108,9 +87,20 @@
             <div class="row d-flex align-items-start">
                 <div class="col-md-11 d-none d-sm-block">
                     <h1 class="display-3 nico">Nicolò Paracchini</h1>
-                    <h3 class="display-5 nico2">Audio Engineer & Technical Sound Designer</h3>
+                    <h3 class="display-5 nico2">Audio Engineer &amp; Technical Sound Designer</h3>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section class="hero-copy">
+        <div class="container text-center">
+                    <p class="hero-line">Heavy records that hit hard. Game worlds that feel alive.</p>
+                    <p class="hero-facts">15+ years in audio · 6 released games · Wwise &amp; Unreal Engine</p>
+                    <p class="hero-links">
+                        <a href="#ab-comparison" class="btn btn-main-cta">Hear before / after</a>
+                        <a href="#contact" class="btn btn-main-cta">Contact me</a>
+                    </p>
         </div>
     </section>
 
@@ -234,7 +224,7 @@ FOH and monitor engineering for venues, events, bands and tours.
 
                 <!-- Colonna carosello destra -->
  <div class="col-lg-6 col-md-6 d-flex flex-column justify-content-center align-items-center">
-  <div class="audio-showcase-box">
+  <div class="audio-showcase-box" id="ab-comparison">
     
 <h3 class="showcase-title">
     <span class="green-icon">🎛️</span> A/B Audio Comparison
@@ -285,8 +275,8 @@ FOH and monitor engineering for venues, events, bands and tours.
 
 
       <!-- I due lettori audio in parallelo (nascosti) -->
-      <audio id="audio-a" preload="auto"></audio>
-      <audio id="audio-b" preload="auto"></audio>
+      <audio id="audio-a" preload="none"></audio>
+      <audio id="audio-b" preload="none"></audio>
 
     </div>
 
@@ -433,6 +423,19 @@ FOH and monitor engineering for venues, events, bands and tours.
         </div>
 
 
+        <div class="released-games">
+            <h3 class="colored-microtitles">Released games I worked on</h3>
+            <p>Game audio, trailers and media</p>
+            <ul>
+                <li><a href="https://store.steampowered.com/app/2587590/Iridio/" target="_blank" rel="noopener"><strong>Iridio</strong> <span>2025</span></a></li>
+                <li><a href="https://store.steampowered.com/app/1709510/Remoteness/" target="_blank" rel="noopener"><strong>Remoteness</strong> <span>2022</span></a></li>
+                <li><a href="https://store.steampowered.com/app/1078670/Another_Dawn/" target="_blank" rel="noopener"><strong>Another Dawn</strong> <span>2020</span></a></li>
+                <li><a href="https://store.steampowered.com/app/979890/Allisons_Diary_Rebirth/" target="_blank" rel="noopener"><strong>Allison’s Diary: Rebirth</strong> <span>2018</span></a></li>
+                <li><a href="https://www.meta.com/it-it/experiences/the-asylum/2955928654482306/" target="_blank" rel="noopener"><strong>The Asylum VR</strong> <span>2019</span></a></li>
+                <li><a href="https://www.meta.com/it-it/experiences/commando/2084584448328325/" target="_blank" rel="noopener"><strong>Commando VR</strong> <span>2019</span></a></li>
+            </ul>
+        </div>
+
         <!-- =====================================================
              REELS
         ====================================================== -->
@@ -465,12 +468,14 @@ FOH and monitor engineering for venues, events, bands and tours.
                     <div class="portfolio-video-wrapper">
 
                         <video
+            playsinline
+            poster="assets/img/opt/HTH-poster.jpg"
                             controls
-                            preload="metadata"
+                            preload="none"
                             class="portfolio-video">
 
                             <source
-                                src="assets/video/HTH.mp4"
+                                src="assets/video/HTH-web.mp4"
                                 type="video/mp4">
 
                             Your browser does not support video playback.
@@ -534,7 +539,7 @@ FOH and monitor engineering for venues, events, bands and tours.
 <h3 class="project-title-inline">
     <span class="colored-microtitles">Dying Light 2</span>
     <span class="project-subtitle-inline">
-        · Trailer Audio Redesign
+        · Trailer Audio Redesign (personal project)
     </span>
 </h3>
 
@@ -546,13 +551,15 @@ FOH and monitor engineering for venues, events, bands and tours.
     <div class="portfolio-video-wrapper">
 
         <video
+            playsinline
+            poster="assets/img/opt/DL-poster.jpg"
             id="video-dying-light"
             controls
-            preload="metadata"
+            preload="none"
    class="portfolio-video hide-volume">
 
             <source
-                src="assets/video/DL.mp4"
+                src="assets/video/DL-web.mp4"
                 type="video/mp4">
 
             Your browser does not support video playback.
@@ -678,20 +685,20 @@ FOH and monitor engineering for venues, events, bands and tours.
 
         <audio
             id="dying-light-music"
-            src="assets/audio/DLmusic.wav"
-            preload="auto">
+            src="assets/audio/DLmusic.m4a"
+            preload="none">
         </audio>
 
         <audio
             id="dying-light-sfx"
-            src="assets/audio/DLsfx.wav"
-            preload="auto">
+            src="assets/audio/DLsfx.m4a"
+            preload="none">
         </audio>
 
         <audio
             id="dying-light-voices"
-            src="assets/audio/DLvocals.wav"
-            preload="auto">
+            src="assets/audio/DLvocals.m4a"
+            preload="none">
         </audio>
 
     </div>
@@ -749,7 +756,7 @@ FOH and monitor engineering for venues, events, bands and tours.
         <h3 class="project-title-inline">
             <span class="colored-microtitles">Resident Evil Requiem</span>
             <span class="project-subtitle-inline">
-                · Gameplay Audio Redesign
+                · Gameplay Audio Redesign (personal project)
             </span>
         </h3>
 
@@ -761,13 +768,15 @@ FOH and monitor engineering for venues, events, bands and tours.
     <div class="portfolio-video-wrapper">
 
 <video
+            playsinline
+            poster="assets/img/opt/RE-poster.jpg"
     id="video-resident-evil"
     controls
-    preload="metadata"
+    preload="none"
     class="portfolio-video hide-volume">
 
             <source
-                src="assets/video/RE.mp4"
+                src="assets/video/RE-web.mp4"
                 type="video/mp4">
 
             Your browser does not support video playback.
@@ -890,20 +899,20 @@ FOH and monitor engineering for venues, events, bands and tours.
 
         <audio
             id="resident-evil-music"
-            src="assets/audio/REmusic.wav"
-            preload="auto">
+            src="assets/audio/REmusic.m4a"
+            preload="none">
         </audio>
 
         <audio
             id="resident-evil-sfx"
-            src="assets/audio/REsfx.wav"
-            preload="auto">
+            src="assets/audio/REsfx.m4a"
+            preload="none">
         </audio>
 
         <audio
             id="resident-evil-voices"
-            src="assets/audio/REvocals.wav"
-            preload="auto">
+            src="assets/audio/REvocals.m4a"
+            preload="none">
         </audio>
 
     </div>
@@ -1431,7 +1440,7 @@ function startAudioSync(project) {
                  * the drift is actually audible.
                  */
 
-                if (difference > 0.08) {
+                if (difference > 0.08 && !audio.seeking && audio.readyState >= 2) {
 
                     audio.currentTime =
                         video.currentTime;
@@ -1462,6 +1471,32 @@ setupAudioSync("resident-evil");
 
 startAudioSync("dying-light");
 startAudioSync("resident-evil");
+
+
+/* Load the stems only when a project is about to be seen */
+
+["dying-light", "resident-evil"].forEach(project => {
+
+    const video = document.getElementById("video-" + project);
+    const load = () => Object.values(getTracks(project)).forEach(audio => {
+        if (audio && audio.preload !== "auto") {
+            audio.preload = "auto";
+            audio.load();
+        }
+    });
+
+    if (!("IntersectionObserver" in window)) return load();
+
+    const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+            load();
+            observer.disconnect();
+        }
+    }, { threshold: 0.4 });
+
+    observer.observe(video);
+
+});
 
 </script>
 
@@ -1501,7 +1536,7 @@ startAudioSync("resident-evil");
                 <!-- sound -->
                 <div class="entry work-entry sound composer">
                     <a href="https://open.spotify.com/show/1nN9cxOburHjLKCXFpbPS4" target="_blank">
-                        <div class="entry-image imageBG" data-img="./assets/img/portfolio/nsmn.jfif"></div>
+                        <div class="entry-image imageBG" data-img="assets/img/opt/nsmn.webp"></div>
                         <div class="work-entry-hover">
                             <div class="work-entry-content">
                                 <div class="work-entry-title">
@@ -1516,7 +1551,7 @@ startAudioSync("resident-evil");
 
                 <div class="entry work-entry sound composer">
                     <a href="https://youtu.be/Zq-rbbRUamg?list=RDZq-rbbRUamg" target="_blank">
-                        <div class="entry-image imageBG" data-img="./assets/img/portfolio/amalekim.png"></div>
+                        <div class="entry-image imageBG" data-img="assets/img/opt/amalekim.webp"></div>
                         <div class="work-entry-hover">
                             <div class="work-entry-content">
                                 <div class="work-entry-title">Amalekim - Shir Hashirim (LP) [2025]</div>
@@ -1528,7 +1563,7 @@ startAudioSync("resident-evil");
 
                 <div class="entry work-entry sound">
                     <a href="https://youtu.be/KB7Zkcbewgk?list=RDKB7Zkcbewgk" target="_blank">
-                                 <div class="entry-image imageBG" data-img="./assets/img/portfolio/morcolac2.png"></div>
+                                 <div class="entry-image imageBG" data-img="assets/img/opt/morcolac2.webp"></div>
                             <div class="work-entry-hover">
                                 <div class="work-entry-content">
                                     <div class="work-entry-title">Morcolac - Sanguinaria (LP) [2025]</div>
@@ -1540,7 +1575,7 @@ startAudioSync("resident-evil");
 
                                 <div class="entry work-entry sound composer game">
                     <a href="https://store.steampowered.com/app/2587590/Iridio/" target="_blank">
-                        <div class="entry-image imageBG" data-img="./assets/img/portfolio/iridio.png"></div>
+                        <div class="entry-image imageBG" data-img="assets/img/opt/iridio.webp"></div>
                         <div class="work-entry-hover">
                             <div class="work-entry-content">
                                 <div class="work-entry-title">Iridio [2025]</div>
@@ -1551,7 +1586,7 @@ startAudioSync("resident-evil");
                 </div>
                 <div class="entry work-entry sound">
                     <a href="https://youtu.be/A5WoPD1lQt0" target="_blank">
-                        <div class="entry-image imageBG" data-img="./assets/img/portfolio/tide7.png"></div>
+                        <div class="entry-image imageBG" data-img="assets/img/opt/tide7.webp"></div>
                         <div class="work-entry-hover">
                             <div class="work-entry-content">
                                 <div class="work-entry-title">TIDE7 - Rinse and Repeat (EP) [2025]</div>
@@ -1562,7 +1597,7 @@ startAudioSync("resident-evil");
                 </div>
                                 <div class="entry work-entry sound composer game">
                     <a href="https://store.steampowered.com/app/1709510/Remoteness/" target="_blank">
-                        <div class="entry-image imageBG" data-img="./assets/img/portfolio/remoteness2.png"></div>
+                        <div class="entry-image imageBG" data-img="assets/img/opt/remoteness2.webp"></div>
                         <div class="work-entry-hover">
                             <div class="work-entry-content">
                                 <div class="work-entry-title">Remoteness [2022]</div>
@@ -1574,7 +1609,7 @@ startAudioSync("resident-evil");
 
                 <div class="entry work-entry sound">
                     <a href="https://youtu.be/ejM8J_tb7UE" target="_blank">
-                        <div class="entry-image imageBG" data-img="./assets/img/portfolio/drown.png"></div>
+                        <div class="entry-image imageBG" data-img="assets/img/opt/drown.webp"></div>
                         <div class="work-entry-hover">
                             <div class="work-entry-content">
                                 <div class="work-entry-title">
@@ -1589,7 +1624,7 @@ startAudioSync("resident-evil");
 
                 <div class="entry work-entry sound">
                     <a href="https://youtu.be/AwwqDc3jo1s" target="_blank">
-                        <div class="entry-image imageBG" data-img="./assets/img/portfolio/slakter.png"></div>
+                        <div class="entry-image imageBG" data-img="assets/img/opt/slakter.webp"></div>
                         <div class="work-entry-hover">
                             <div class="work-entry-content">
                                 <div class="work-entry-title">Slakter - Blackened (EP) [2021]</div>
@@ -1602,7 +1637,7 @@ startAudioSync("resident-evil");
 
                 <div class="entry work-entry sound">
                     <a href="https://youtu.be/MUIMTwMxzig?list=RDMUIMTwMxzig" target="_blank">
-                        <div class="entry-image imageBG" data-img="./assets/img/portfolio/vacca.png"></div>
+                        <div class="entry-image imageBG" data-img="assets/img/opt/vacca.webp"></div>
                         <div class="work-entry-hover">
                             <div class="work-entry-content">
                                 <div class="work-entry-title">Berry - Freddo ft Vacca [2021]</div>
@@ -1639,7 +1674,7 @@ startAudioSync("resident-evil");
                 <div class="col-12 d-flex justify-content-center mb-3">
                     <div class="entry work-entry sound composer">
                         <a href="https://open.spotify.com/show/1nN9cxOburHjLKCXFpbPS4" target="_blank">
-                            <div class="entry-image imageBG" data-img="./assets/img/portfolio/nsmn.jfif"></div>
+                            <div class="entry-image imageBG" data-img="assets/img/opt/nsmn.webp"></div>
                             <div class="work-entry-hover">
                                 <div class="work-entry-content">
                                     <div class="work-entry-title">
@@ -1656,7 +1691,7 @@ startAudioSync("resident-evil");
                 <div class="col-12 d-flex justify-content-center mb-3">
                     <div class="entry work-entry sound">
                         <a href="https://youtu.be/ejM8J_tb7UE" target="_blank">
-                            <div class="entry-image imageBG" data-img="./assets/img/portfolio/drown.png"></div>
+                            <div class="entry-image imageBG" data-img="assets/img/opt/drown.webp"></div>
                             <div class="work-entry-hover">
                                 <div class="work-entry-content">
                                     <div class="work-entry-title">
@@ -1673,7 +1708,7 @@ startAudioSync("resident-evil");
                 <div class="col-12 d-flex justify-content-center mb-3">
                     <div class="entry work-entry sound composer">
                         <a href="https://youtu.be/Zq-rbbRUamg?list=RDZq-rbbRUamg" target="_blank">
-                            <div class="entry-image imageBG" data-img="./assets/img/portfolio/amalekim.png"></div>
+                            <div class="entry-image imageBG" data-img="assets/img/opt/amalekim.webp"></div>
                             <div class="work-entry-hover">
                                 <div class="work-entry-content">
                                     <div class="work-entry-title">
@@ -1690,7 +1725,7 @@ startAudioSync("resident-evil");
                 <div class="col-12 d-flex justify-content-center mb-3">
                     <div class="entry work-entry sound">
                         <a href="https://youtu.be/AkaqeVI0Zf0?list=RDAkaqeVI0Zf0" target="_blank">
-                            <div class="entry-image imageBG" data-img="./assets/img/portfolio/blackraptus.png"></div>
+                            <div class="entry-image imageBG" data-img="assets/img/opt/blackraptus.webp"></div>
                             <div class="work-entry-hover">
                                 <div class="work-entry-content">
                                     <div class="work-entry-title">
@@ -1707,7 +1742,7 @@ startAudioSync("resident-evil");
                 <div class="col-12 d-flex justify-content-center mb-3">
                     <div class="entry work-entry sound">
                         <a href="https://youtu.be/A5WoPD1lQt0" target="_blank">
-                            <div class="entry-image imageBG" data-img="./assets/img/portfolio/tide7.png"></div>
+                            <div class="entry-image imageBG" data-img="assets/img/opt/tide7.webp"></div>
                             <div class="work-entry-hover">
                                 <div class="work-entry-content">
                                     <div class="work-entry-title">
@@ -1724,7 +1759,7 @@ startAudioSync("resident-evil");
                 <div class="col-12 d-flex justify-content-center mb-3">
                     <div class="entry work-entry sound composer game">
                         <a href="https://store.steampowered.com/app/2587590/Iridio/" target="_blank">
-                            <div class="entry-image imageBG" data-img="./assets/img/portfolio/iridio.png"></div>
+                            <div class="entry-image imageBG" data-img="assets/img/opt/iridio.webp"></div>
                             <div class="work-entry-hover">
                                 <div class="work-entry-content">
                                     <div class="work-entry-title">Iridio [2025]</div>
@@ -1739,7 +1774,7 @@ startAudioSync("resident-evil");
                 <div class="col-12 d-flex justify-content-center mb-3">
                     <div class="entry work-entry sound composer game">
                         <a href="https://store.steampowered.com/app/1709510/Remoteness/" target="_blank">
-                            <div class="entry-image imageBG" data-img="./assets/img/portfolio/remoteness2.png"></div>
+                            <div class="entry-image imageBG" data-img="assets/img/opt/remoteness2.webp"></div>
                             <div class="work-entry-hover">
                                 <div class="work-entry-content">
                                     <div class="work-entry-title">Remoteness [2022]</div>
@@ -1754,7 +1789,7 @@ startAudioSync("resident-evil");
                 <div class="col-12 d-flex justify-content-center mb-3">
                     <div class="entry work-entry sound">
                         <a href="https://youtu.be/AwwqDc3jo1s" target="_blank">
-                            <div class="entry-image imageBG" data-img="./assets/img/portfolio/slakter.png"></div>
+                            <div class="entry-image imageBG" data-img="assets/img/opt/slakter.webp"></div>
                             <div class="work-entry-hover">
                                 <div class="work-entry-content">
                                     <div class="work-entry-title">
@@ -1771,7 +1806,7 @@ startAudioSync("resident-evil");
                 <div class="col-12 d-flex justify-content-center mb-3">
                     <div class="entry work-entry sound">
                         <a href="https://youtu.be/MUIMTwMxzig?list=RDMUIMTwMxzig" target="_blank">
-                            <div class="entry-image imageBG" data-img="./assets/img/portfolio/vacca.png"></div>
+                            <div class="entry-image imageBG" data-img="assets/img/opt/vacca.webp"></div>
                             <div class="work-entry-hover">
                                 <div class="work-entry-content">
                                     <div class="work-entry-title">
@@ -2061,7 +2096,7 @@ startAudioSync("resident-evil");
                 </h2>
 
                 <p class="works-subtitle">
-                    Have a project in mind? Get in touch.
+                    Tell me what you’re working on. If it’s a mix, send me a link to the track and I’ll tell you what I’d change.
                 </p>
 
             </div>
@@ -2330,6 +2365,21 @@ startAudioSync("resident-evil");
     loadSelectedTrack(0);
   });
 
+  // Prepara i due audio quando il player sta per essere visto
+  window.addEventListener('load', () => {
+    const box = document.getElementById('ab-comparison');
+    if (!box || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      [audioA, audioB].forEach(audio => {
+        audio.preload = 'auto';
+        if (!isPlaying && audio.readyState === 0) audio.load();
+      });
+    }, { threshold: 0.2 });
+    observer.observe(box);
+  });
+
   function getElements() {
     return {
       audioA: document.getElementById('audio-a'),
@@ -2416,14 +2466,14 @@ startAudioSync("resident-evil");
     if (!el.audioA || !el.audioB) return;
 
     if (mode === 'A') {
-      el.audioA.volume = 1;
-      el.audioB.volume = 0;
+      el.audioA.muted = false;
+      el.audioB.muted = true;
       if (el.slider) el.slider.value = 0;
       if (el.btnA) el.btnA.classList.add('active');
       if (el.btnB) el.btnB.classList.remove('active');
     } else {
-      el.audioA.volume = 0;
-      el.audioB.volume = 1;
+      el.audioA.muted = true;
+      el.audioB.muted = false;
       if (el.slider) el.slider.value = 100;
       if (el.btnB) el.btnB.classList.add('active');
       if (el.btnA) el.btnA.classList.remove('active');
@@ -2480,7 +2530,7 @@ document.addEventListener('DOMContentLoaded', () => {
         );
 
       // Corregge solo se il ritardo diventa significativo
-      if (difference > 0.08) {
+      if (difference > 0.08 && !el.audioA.seeking && el.audioA.readyState >= 2) {
         el.audioA.currentTime = el.audioB.currentTime;
       }
 
