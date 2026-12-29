@@ -243,7 +243,7 @@
     }
     function apply() {
       var swap = isOrig && !!rig.bufs[3], any = ch.some(function (x) { return x.solo; });
-      ch.forEach(function (c, i) { rig.level(i, !swap && !c.mute && (!any || c.solo) ? 1 : 0); c.s.setAttribute('aria-pressed', String(c.solo)); c.m.setAttribute('aria-pressed', String(c.mute)); c.row.classList.toggle('off', !heard(c)); });
+      ch.forEach(function (c, i) { rig.level(i, !swap && !c.mute && (!any || c.solo) ? 1 : 0); c.s.setAttribute('aria-pressed', String(c.solo)); c.m.setAttribute('aria-pressed', String(c.mute)); c.row.classList.toggle('off', !heard(c)); c.row.classList.toggle('is-solo', c.solo); c.row.classList.toggle('is-mute', c.mute); });
       rig.level(3, swap ? 1 : 0); orig.setAttribute('aria-pressed', String(isOrig)); draw();
     }
     function draw() {
@@ -333,6 +333,48 @@
       pos += dt * .035; if (pos > span() * 1.6) pos -= span(); strip.scrollLeft = pos;
     })(0);
   })();
+
+  /* Apertura: profondita' con mouse e scorrimento */
+  var open0 = $('.open');
+  if (open0 && !calm) (function () {
+    var tx = 0, ty = 0, x = 0, y = 0, p = -1;
+    if (window.matchMedia('(hover:hover)').matches) open0.addEventListener('pointermove', function (e) { tx = e.clientX / window.innerWidth - .5; ty = e.clientY / window.innerHeight - .5; });
+    (function f() {
+      requestAnimationFrame(f); var q = Math.min(1.1, window.scrollY / open0.offsetHeight); if (q >= 1.1 && p >= 1.1) return;
+      if (Math.abs(tx - x) + Math.abs(ty - y) < .0005 && q === p) return;
+      x += (tx - x) * .06; y += (ty - y) * .06; p = q;
+      open0.style.setProperty('--mx', x.toFixed(4)); open0.style.setProperty('--my', y.toFixed(4)); open0.style.setProperty('--p', p.toFixed(4));
+    })();
+  })();
+
+  /* Spettro in fondo alle aperture: respira da solo, si alza vicino al mouse e con la musica */
+  $$('.spec').forEach(function (c) {
+    var x = c.getContext('2d'), w = 0, h = 0, n = 0, lv = [], mx = -1, seenIt = true, box = c.parentNode;
+    function size() { var d = Math.min(2, window.devicePixelRatio || 1); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); n = Math.floor(w / (w < 700 ? 7 : 10)); if (calm) paint(900); }
+    function paint(t) {
+      x.clearRect(0, 0, w, h); var st = w / n, g = x.createLinearGradient(0, h, 0, 0); g.addColorStop(0, 'rgba(127,217,52,.95)'); g.addColorStop(1, 'rgba(88,171,24,.12)'); x.fillStyle = g;
+      for (var i = 0; i < n; i++) {
+        var u = i / n, edge = .35 + .65 * Math.pow(Math.abs(u - .5) * 2, 1.2);
+        var v = (.5 + .5 * Math.sin(t / 620 + i * .55)) * (.5 + .5 * Math.sin(t / 1430 - i * .21)) * .55 + Math.abs(Math.sin(t / 240 + i * 1.7)) * .1;
+        if (mx >= 0) v += .55 * Math.exp(-Math.pow((u - mx) * 11, 2));
+        v = Math.min(1, v * edge * (1 + amp * 1.6) + .03); lv[i] = (lv[i] || 0) + (v - (lv[i] || 0)) * .14; if (calm) lv[i] = v;
+        x.fillRect(i * st, h - lv[i] * h, st * .56, lv[i] * h);
+      }
+    }
+    size(); window.addEventListener('resize', function () { if (c.clientWidth !== w) size(); });
+    if (calm) return;
+    box.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') mx = e.clientX / w; }); box.addEventListener('pointerleave', function () { mx = -1; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seenIt = e[0].isIntersecting; }).observe(c);
+    (function f(t) { requestAnimationFrame(f); if (seenIt && !document.hidden) paint(t); })(0);
+  });
+
+  /* Recensioni: tutte alte uguali, il resto si apre a richiesta */
+  $$('.car figure').forEach(function (f) {
+    var q = $('blockquote', f), b = $('.more', f);
+    function check() { if (b.getAttribute('aria-expanded') === 'false') b.hidden = q.scrollHeight < q.clientHeight + 4; }
+    b.addEventListener('click', function () { var on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(on)); b.textContent = on ? 'Show less' : 'Read it all'; f.classList.toggle('all', on); });
+    check(); window.addEventListener('resize', check); if (document.fonts) document.fonts.ready.then(check);
+  });
 
   /* Recensioni */
   var car = $('.car');
