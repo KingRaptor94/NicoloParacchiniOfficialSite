@@ -145,12 +145,12 @@
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.arrayBuffer(); })
       .then(function (b) { return new Promise(function (ok, no) { new Offline(2, 1, rate).decodeAudioData(b, ok, no); }); });
   }
-  function Rig() { this.bufs = []; this.vol = []; this.now = null; this.zero = 0; }
+  function Rig() { this.bufs = []; this.vol = []; this.trim = []; this.skew = []; this.now = null; this.zero = 0; }
   Rig.prototype.start = function (off) {
     this.halt(); var c = audio(), at = c.currentTime + .02, me = this, out = c.createGain();
     out.gain.setValueAtTime(0, at); out.gain.linearRampToValueAtTime(1, at + .02); out.connect(c.destination);
     this.now = { out: out, parts: this.bufs.map(function (b, i) {
-      if (!b) return null; var n = c.createBufferSource(), g = c.createGain(); n.buffer = b; g.gain.value = me.vol[i] || 0; n.connect(g); g.connect(out); n.start(at, Math.min(off, b.duration)); return { n: n, g: g };
+      if (!b) return null; var n = c.createBufferSource(), g = c.createGain(); n.buffer = b; g.gain.value = (me.vol[i] || 0) * (me.trim[i] || 1); n.connect(g); g.connect(out); n.start(at, Math.min(off + (me.skew[i] || 0), b.duration)); return { n: n, g: g };
     }) };
     this.zero = at - off;
   };
@@ -160,7 +160,7 @@
     o.parts.forEach(function (p) { if (p) try { p.n.stop(t + .06); } catch (e) {} });
     setTimeout(function () { o.out.disconnect(); }, 200);
   };
-  Rig.prototype.level = function (i, v) { this.vol[i] = v; var p = this.now && this.now.parts[i]; if (p) p.g.gain.setTargetAtTime(v, AC.currentTime, .015); };
+  Rig.prototype.level = function (i, v) { this.vol[i] = v; var p = this.now && this.now.parts[i]; if (p) p.g.gain.setTargetAtTime(v * (this.trim[i] || 1), AC.currentTime, .015); };
   Rig.prototype.time = function () { return Math.max(0, AC.currentTime - this.zero); };
 
   /* Confronto prima / dopo. La posizione cambia solo con un tocco secco, mai scorrendo la pagina. */
@@ -186,7 +186,7 @@
     function ui() { var on = playing || want; play.classList.toggle('on', on); play.classList.toggle('wait', want && !playing); deck.classList.toggle('live', playing); play.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
     function prep() {
       if (job) return job; var i = cur, src = data[i].src, rate = 48000;
-      job = Promise.all([decode(src + '-pre.m4a', rate), decode(src + '-post.m4a', rate)]).then(function (b) { if (i !== cur) return; rig.bufs = b; if (want) go(); });
+      job = Promise.all([decode(src + '-pre.mp3', rate), decode(src + '-post.mp3', rate)]).then(function (b) { if (i !== cur) return; rig.bufs = b; rig.trim = data[i].gain; rig.skew = data[i].skew; if (want) go(); });
       job.catch(function () { if (i !== cur) return; job = null; want = false; ui(); time.textContent = 'Audio not loaded. Press play to try again.'; });
       return job;
     }
@@ -274,6 +274,65 @@
     v.addEventListener('volumechange', function () { if (on && !v.muted) v.muted = true; });
     window.addEventListener('resize', draw); draw();
   });
+
+  /* Reel: uno in scena, gli altri a portata di tocco */
+  var pickers = $$('.pickers button');
+  if (pickers.length) (function () {
+    var reels = $$('.reel');
+    function show(id, go) {
+      if (!reels.some(function (r) { return r.id === id; })) return false;
+      reels.forEach(function (r) { var on = r.id === id; if (!on) $('video', r).pause(); r.hidden = !on; });
+      press(pickers, pickers.filter(function (b) { return b.dataset.reel === id; })[0]);
+      window.dispatchEvent(new Event('resize'));
+      if (go) $('#reels').scrollIntoView();
+      return true;
+    }
+    pickers.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.reel); }); });
+    if (!show(location.hash.slice(1), true)) show(reels[0].id);
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
+  })();
+  $$('.console').forEach(function (box) {
+    var v = $('video', box), go = $('.go', box); v.controls = false;
+    go.addEventListener('click', function () { v.play().catch(function () {}); });
+    v.addEventListener('play', function () { box.classList.add('on'); v.controls = true; });
+    v.addEventListener('ended', function () { box.classList.remove('on'); v.controls = false; });
+  });
+
+  /* Striscia dei dischi: scorre da sola, si trascina con dito o mouse, gira all'infinito */
+  var strip = $('.strip');
+  if (strip) (function () {
+    var ul = $('ul', strip), own = $$('li', ul), pos = 0, idle = 0, vis = false, over = false, held = false, drag = null, last = 0;
+    [0, 1].forEach(function () { own.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $('a', c).tabIndex = -1; ul.appendChild(c); }); });
+    var all = $$('li', ul);
+    function span() { return all[own.length].offsetLeft - all[0].offsetLeft; }
+    function wrap() { var s = span(), x = strip.scrollLeft; if (!s) return; if (x < s * .5) strip.scrollLeft = x + s; else if (x > s * 1.6) strip.scrollLeft = x - s; pos = strip.scrollLeft; }
+    function rest(ms) { idle = performance.now() + ms; }
+    strip.scrollLeft = span(); pos = strip.scrollLeft;
+    var quiet; strip.addEventListener('scroll', function () { if (Math.abs(strip.scrollLeft - pos) < 2) return; rest(2200); clearTimeout(quiet); quiet = setTimeout(function () { if (!held && !drag) wrap(); }, 160); }, { passive: true });
+    strip.addEventListener('touchstart', function () { held = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (e) { strip.addEventListener(e, function () { held = false; rest(2200); }, { passive: true }); });
+    strip.addEventListener('mouseenter', function () { over = true; }); strip.addEventListener('mouseleave', function () { over = false; });
+    strip.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    strip.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button === 0) { wrap(); drag = { x: e.clientX, s: strip.scrollLeft, moved: false, v: 0, at: e.clientX }; } });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return; var d = e.clientX - drag.x; if (Math.abs(d) > 5) { drag.moved = true; strip.classList.add('drag'); }
+      if (drag.moved) { strip.scrollLeft = drag.s - d; drag.v = drag.v * .6 + (drag.at - e.clientX) * .4; drag.at = e.clientX; }
+    });
+    window.addEventListener('pointerup', function () {
+      if (!drag) return; var g = drag; drag = null; strip.classList.remove('drag'); rest(1800); if (!g.moved) return;
+      strip.addEventListener('click', stopClick, { capture: true, once: true }); setTimeout(function () { strip.removeEventListener('click', stopClick, true); }, 50);
+      var v = g.v; (function coast() { if (drag || Math.abs(v) < .4 || calm) { wrap(); return; } strip.scrollLeft += v; v *= .94; requestAnimationFrame(coast); })();
+    });
+    function stopClick(e) { e.preventDefault(); e.stopPropagation(); }
+    strip.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); rest(4000); strip.scrollBy({ left: d * all[1].offsetWidth, behavior: calm ? 'auto' : 'smooth' }); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(strip);
+    if (!calm) (function f(t) {
+      requestAnimationFrame(f); var dt = Math.min(50, t - last || 0); last = t;
+      if (!vis || over || held || drag || t < idle || strip.contains(document.activeElement)) { pos = strip.scrollLeft; return; }
+      if (Math.abs(strip.scrollLeft - pos) > 2) pos = strip.scrollLeft;
+      pos += dt * .035; if (pos > span() * 1.6) pos -= span(); strip.scrollLeft = pos;
+    })(0);
+  })();
 
   /* Recensioni */
   var car = $('.car');
