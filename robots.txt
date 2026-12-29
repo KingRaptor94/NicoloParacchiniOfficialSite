@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nicoloparacchini.it/sitemap.xml
