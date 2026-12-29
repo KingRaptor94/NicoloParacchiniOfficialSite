@@ -1,4 +1,5 @@
-(function () {
+/* Prima legge i contenuti aggiornati, poi avvia la pagina */
+Contenuti.sincronizza().then(function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -419,4 +420,4 @@
       .catch(function () { st.textContent = 'The message was not sent. Check your connection and try again, or write to nicoloparacchini@gmail.com.'; })
       .then(function () { btn.disabled = false; btn.textContent = 'Send message'; });
   });
-})();
+});

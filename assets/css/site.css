@@ -379,3 +379,16 @@ html:not(.js) .go{display:none}
 @media(max-width:860px) and (orientation:portrait){.hero.open .scene h1{bottom:65%}}
 .hero.sub h1{color:#74d62c}.hero.sub .spec{z-index:0;opacity:.5}.hero.sub .wrap{position:relative;z-index:1}
 @media(min-width:861px) and (max-width:1500px){.pickers img{width:30%}.pickers span{font-size:1.2rem}}
+
+/* apertura: inquadratura piu' larga, i bordi della foto sfumano nel nero */
+.open{--w:max(86vw,130svh)}
+.scene{top:49%}
+.sc-bg,.led{-webkit-mask:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);mask:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
+.hero.open .scene h1{font-size:min(12.55vw,25svh);top:21.5%}
+@media(max-width:860px) and (orientation:portrait){
+ .open{--w:max(112vw,102svh)}.scene{top:0;translate:none}
+ .sc-bg,.sc-cut,.led{-webkit-mask:linear-gradient(#000 62%,transparent 98%);mask:linear-gradient(#000 62%,transparent 98%)}
+ .hero.open .scene h1{top:15%;bottom:auto;font-size:min(21.4vw,13svh)}
+ .open::after{background:linear-gradient(180deg,rgba(3,4,4,.6),transparent 15%,transparent 48%,rgba(5,6,6,.55) 66%,var(--bg) 96%)}
+}
+@media(max-width:860px) and (orientation:portrait){.scene{top:4.5svh}.sc-bg,.sc-cut,.led{-webkit-mask:linear-gradient(transparent,#000 9%,#000 62%,transparent 98%);mask:linear-gradient(transparent,#000 9%,#000 62%,transparent 98%)}}

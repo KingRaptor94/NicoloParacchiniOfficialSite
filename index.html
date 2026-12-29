@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-contenuti="sl3ghp">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,9 +16,10 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=8db2d48c">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/contenuti.js?v=1b845ea0" defer></script>
+  <script src="assets/js/site.js?v=30a53171" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Nicolò Paracchini", "jobTitle": "Audio engineer and technical sound designer", "url": "https://nicoloparacchini.it/", "address": {"@type": "PostalAddress", "addressLocality": "Novara", "addressCountry": "IT"}}</script>
 </head>
 <body id="top">
@@ -52,7 +53,9 @@
   <div class="wrap">
     <div><p class="role fade">Audio Engineer &amp; Technical Sound Designer</p>
     <div class="actions fade d3"><a class="btn btn-main" href="#reels">Watch my reels</a><a class="btn" href="#contact">Start a project</a></div></div>
-    <a class="latest fade d3" href="#records"><img src="assets/img/opt/disn.webp" alt="" width="640" height="640"><span>Latest record<strong>Drown In Sulphur, Strix</strong></span></a>
+    <a class="latest fade d3" href="#records" data-blocco="ultimo-disco">
+<img src="assets/img/opt/disn.webp" alt="" width="640" height="640"><span>Latest record<strong>Drown In Sulphur, Strix</strong></span>
+</a><!--/ultimo-disco-->
   </div>
 </section>
 
@@ -98,21 +101,25 @@
     </article>
   </div>
   <div class="head rv" id="games"><h2 class="split">Released games</h2></div>
-  <ul class="grid games-row">
+  <ul class="grid games-row" data-blocco="giochi">
 <li class="work rv" style="--i:0" data-tags="games"><a href="https://store.steampowered.com/app/2587590/Iridio/" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/iridio.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Iridio</span><span class="role-t">Game audio, trailers and media, 2025</span></a></li>
 <li class="work rv" style="--i:1" data-tags="games"><a href="https://store.steampowered.com/app/1709510/Remoteness/" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/remoteness2.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Remoteness</span><span class="role-t">Game audio, trailers and media, 2022</span></a></li>
 <li class="work rv" style="--i:2" data-tags="games"><a href="https://store.steampowered.com/app/1078670/Another_Dawn/" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/ad.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Another Dawn</span><span class="role-t">Game audio, trailers and media, 2020</span></a></li>
 <li class="work rv" style="--i:3" data-tags="games"><a href="https://www.meta.com/it-it/experiences/the-asylum/2955928654482306/" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/asylum.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">The Asylum VR</span><span class="role-t">Game audio, trailers and media, 2019</span></a></li>
 <li class="work rv" style="--i:4" data-tags="games"><a href="https://www.meta.com/it-it/experiences/commando/2084584448328325/" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/commando.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Commando VR</span><span class="role-t">Game audio, trailers and media, 2019</span></a></li>
 <li class="work rv" style="--i:5" data-tags="games"><a href="https://store.steampowered.com/app/979890/Allisons_Diary_Rebirth/" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/adr.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Allison’s Diary: Rebirth</span><span class="role-t">Game audio, trailers and media, 2018</span></a></li>
-  </ul>
+</ul><!--/giochi-->
 </div></section>
 
 <div class="wrap"><dl class="stats rv">
   <div><dt>years in audio</dt><dd data-n="15" data-p="+">15+</dd></div>
   <div><dt>artists recorded and worked with</dt><dd data-n="3000" data-p="+">3,000+</dd></div>
-  <div><dt>released games</dt><dd data-n="6">6</dd></div>
-  <div><dt>works in the portfolio</dt><dd data-n="41">41</dd></div>
+  <div data-blocco="numero-giochi">
+<dt>released games</dt><dd data-n="6">6</dd>
+</div><!--/numero-giochi-->
+  <div data-blocco="numero-lavori">
+<dt>works in the portfolio</dt><dd data-n="41">41</dd>
+</div><!--/numero-lavori-->
 </dl></div>
 
 <section class="band"><div class="wrap">
@@ -130,24 +137,26 @@
 <div class="names" aria-hidden="true"><p>Drown In Sulphur <i>Amalekim</i> Morcolac <i>SplatterGoat</i> Black Raptus <i>Ticinum</i> Drown In Sulphur <i>Amalekim</i></p><p><i>Iridio</i> Remoteness <i>Another Dawn</i> The Asylum <i>Commando</i> Allison’s Diary <i>Iridio</i> Remoteness</p></div>
 
 <section class="band" id="records"><div class="wrap">
-  <article class="feature rv z">
-    <img class="feature-bg" src="assets/img/opt/disn.webp" alt="" loading="lazy">
-    <a class="cover" href="https://youtu.be/5_J-ZtFKrsI" target="_blank" rel="noopener" aria-label="Listen to Drown In Sulphur on YouTube"><img src="assets/img/opt/disn.webp" alt="Cover of Strix by Drown In Sulphur" width="640" height="640" loading="lazy"></a>
-    <div><h2>Drown In Sulphur, Strix</h2><p>My latest record, out in 2026. I recorded, produced, mixed and mastered the whole album.</p><a class="btn btn-main" href="https://youtu.be/5_J-ZtFKrsI" target="_blank" rel="noopener">Listen on YouTube</a></div>
-  </article></div>
-  <div class="strip rv" tabindex="0" role="region" aria-label="Latest records, scroll sideways"><ul>
+  <article class="feature rv z" data-blocco="in-evidenza">
+<img class="feature-bg" src="assets/img/opt/disn.webp" alt="" loading="lazy">
+<a class="cover" href="https://youtu.be/5_J-ZtFKrsI" target="_blank" rel="noopener" aria-label="Listen to Drown In Sulphur"><img src="assets/img/opt/disn.webp" alt="Cover of Strix by Drown In Sulphur" width="640" height="640" loading="lazy"></a>
+<div><h2>Drown In Sulphur, Strix</h2><p>My latest record, out in 2026. I recorded, produced, mixed and mastered the whole album.</p><a class="btn btn-main" href="https://youtu.be/5_J-ZtFKrsI" target="_blank" rel="noopener">Listen on YouTube</a></div>
+</article><!--/in-evidenza--></div>
+  <div class="strip rv" tabindex="0" role="region" aria-label="Latest records, scroll sideways"><ul data-blocco="dischi-home">
 <li class="work" data-tags="records"><a href="https://youtu.be/SyBVoareDvo" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/goat.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">SplatterGoat</span><span class="title">Goatkill</span><span class="role-t">Recorded, edited, mixed and mastered, 2026</span></a></li>
 <li class="work" data-tags="records"><a href="https://youtu.be/n1lhAu9Nl44" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/meph.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Scythe of Mephisto</span><span class="title">Till Life Do Us Part</span><span class="role-t">Recorded, edited, mixed and mastered, 2026</span></a></li>
+<li class="work" data-tags="podcasts composition"><a href="https://open.spotify.com/show/1nN9cxOburHjLKCXFpbPS4" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/nsmn.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Non Succede Mai Niente</span><span class="title">Podcast</span><span class="role-t">Produced, recorded, edited, mixed and mastered, 2025</span></a></li>
+<li class="work" data-tags="records"><a href="https://youtu.be/A5WoPD1lQt0" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/tide7.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">TIDE7</span><span class="title">Rinse and Repeat (EP)</span><span class="role-t">Edited, mixed and mastered, 2025</span></a></li>
 <li class="work" data-tags="records composition"><a href="https://youtu.be/Zq-rbbRUamg" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/amalekim.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Amalekim</span><span class="title">Shir Hashirim (LP)</span><span class="role-t">Produced, recorded, edited, mixed and mastered, 2025</span></a></li>
 <li class="work" data-tags="records"><a href="https://youtu.be/VFoJnMoYQAk" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/morcolac2.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Morcolac</span><span class="title">Sanguinaria (LP)</span><span class="role-t">Recorded, edited, mixed and mastered, 2025</span></a></li>
-<li class="work" data-tags="records"><a href="https://youtu.be/A5WoPD1lQt0" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/tide7.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">TIDE7</span><span class="title">Rinse and Repeat (EP)</span><span class="role-t">Edited, mixed and mastered, 2025</span></a></li>
 <li class="work" data-tags="records"><a href="https://youtu.be/AkaqeVI0Zf0" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/blackraptus.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Black Raptus</span><span class="title">Like a Sharp Blade (LP)</span><span class="role-t">Recorded, edited, mixed and mastered, 2024</span></a></li>
-<li class="work" data-tags="records"><a href="https://youtu.be/0Zvl5Y06yoQ" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/berry2.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Berry</span><span class="title">Diabolik ft Vacca</span><span class="role-t">Recorded, edited, mixed and mastered, 2023</span></a></li>
-<li class="work" data-tags="podcasts composition"><a href="https://open.spotify.com/show/1nN9cxOburHjLKCXFpbPS4" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/nsmn.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Non Succede Mai Niente</span><span class="title">Podcast</span><span class="role-t">Produced, recorded, edited, mixed and mastered, 2025</span></a></li>
 <li class="work" data-tags="records"><a href="https://youtu.be/Kh4g6Y_6EYM" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/ticinum.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Ticinum</span><span class="title">Voces Antiqui Sanguinis (EP)</span><span class="role-t">Recorded, edited, mixed and mastered, 2024</span></a></li>
 <li class="work" data-tags="records composition"><a href="https://youtu.be/IsVx2F4xjQ0" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/crisalide.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Locus Animæ</span><span class="title">Buio (LP)</span><span class="role-t">Produced, recorded, edited, mixed and mastered, 2023</span></a></li>
-  </ul></div>
-  <p class="center rv"><a class="btn" href="works.html">See all 41 works</a></p>
+<li class="work" data-tags="records"><a href="https://youtu.be/0Zvl5Y06yoQ" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/berry2.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Berry</span><span class="title">Diabolik ft Vacca</span><span class="role-t">Recorded, edited, mixed and mastered, 2023</span></a></li>
+</ul><!--/dischi-home--></div>
+  <p class="center rv" data-blocco="vedi-tutti">
+<a class="btn" href="works.html">See all 41 works</a>
+</p><!--/vedi-tutti-->
 </section>
 
 <section class="band" id="listen" style="padding-top:0"><div class="wrap">
@@ -172,14 +181,14 @@
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="head rv"><h2 class="split">From the people I’ve worked with</h2></div>
   <div class="car rv" role="region" aria-label="Reviews">
-    <div class="car-track" tabindex="0">
+    <div class="car-track" tabindex="0" data-blocco="recensioni">
 <figure class="spot"><p class="pull" aria-hidden="true">Incredible creative support</p><blockquote>“Working with Nicolò was an excellent choice. His services offer not only technical professionalism but also incredible creative support, shaping the song in every aspect. His skills and creative input were essential to the Unborn project. Highly recommended if you’re looking for quality and real production support for your music.”</blockquote><button type="button" class="more" aria-expanded="false" hidden>Read it all</button><figcaption><i aria-hidden="true">SM</i><span><strong>Stefano Muccio</strong>Unborn, band</span></figcaption></figure>
 <figure class="spot"><p class="pull" aria-hidden="true">Solid, polished work with great attention to detail</p><blockquote>“I worked with Nicolò Paracchini on several KR Games projects, where he mainly handled audio design, video and art. His contributions had a big impact on the overall look and feel of the games, and he consistently delivered solid, polished work with great attention to detail. Nicolò is also one of those people who is a pleasure to work with: reliable, easy to communicate with, and always open to feedback. He brought a positive attitude to the team, and I will for sure work with him on future projects.”</blockquote><button type="button" class="more" aria-expanded="false" hidden>Read it all</button><figcaption><i aria-hidden="true">RC</i><span><strong>Roberto Comella</strong>KR Games, game studio</span></figcaption></figure>
 <figure class="spot"><p class="pull" aria-hidden="true">Able to solve any problem you put in front of him</p><blockquote>“He’s the best person I could have ever wished for to carry a project forward with: patient, endlessly creative, and deeply human in the way he works with others. Always available, ready to spend the whole night working if needed, and able to solve any problem you put in front of him, no matter how complex.”</blockquote><button type="button" class="more" aria-expanded="false" hidden>Read it all</button><figcaption><i aria-hidden="true">DC</i><span><strong>Diego Correnti</strong>Non Succede Mai Niente, podcast</span></figcaption></figure>
 <figure class="spot"><p class="pull" aria-hidden="true">Harmonically perfect writing</p><blockquote>“Orchestral arrangements with harmonically perfect writing, plus years of experience in project management with a strong specialization in professional audio.”</blockquote><button type="button" class="more" aria-expanded="false" hidden>Read it all</button><figcaption><i aria-hidden="true">AD</i><span><strong>Alessandro di Cursi</strong>Suicide Emotions, band</span></figcaption></figure>
 <figure class="spot"><p class="pull" aria-hidden="true">Always matches exactly what I had in mind</p><blockquote>“Working with Nicolò is effortless because we lock in instantly, and whenever I bring specific ideas he turns them into the track in no time. Time flies in the studio thanks to the great vibe, and in the end the result (whether the song gets released or not) always matches exactly what I had in mind before we hit record.”</blockquote><button type="button" class="more" aria-expanded="false" hidden>Read it all</button><figcaption><i aria-hidden="true">FG</i><span><strong>Francesco Grillo</strong>Mancho, artist</span></figcaption></figure>
 <figure class="spot"><p class="pull" aria-hidden="true">You always get the best out of a production</p><blockquote>“I’ve had the chance to work with Nicolò Paracchini on several professional projects over the years, and every time he’s proven to be reliable, highly skilled, and extremely detail-oriented. His ability to really listen and offer the right guidance means you always get the best out of a production. What truly sets him apart from many other studios is the passion he brings to every project: he’s not chasing the ‘theoretically perfect’ solution, but the one that feels right and authentic for the artist’s needs, backed by years of research and over a decade of experience in the field.”</blockquote><button type="button" class="more" aria-expanded="false" hidden>Read it all</button><figcaption><i aria-hidden="true">AM</i><span><strong>Axel Munoz</strong>Subhuman Hordes, band</span></figcaption></figure>
-    </div>
+</div><!--/recensioni-->
     <div class="car-ctl"><div class="dots"></div><div class="arrows"><button type="button" data-d="-1" aria-label="Previous review">‹</button><button type="button" data-d="1" aria-label="Next review">›</button></div></div>
   </div>
 </div></section>
