@@ -6,7 +6,7 @@
   <title>Nicolò Paracchini, audio engineer and technical sound designer</title>
   <meta name="description" content="Recording, mixing and mastering for heavy bands, podcast production, and game audio with Wwise and Unreal Engine. Based in Italy, working remotely.">
   <link rel="canonical" href="https://nicoloparacchini.it/">
-  <meta name="theme-color" content="#1b1433">
+  <meta name="theme-color" content="#090b0c">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nicolò Paracchini, audio engineer and technical sound designer">
   <meta property="og:description" content="Recording, mixing and mastering for heavy bands, podcast production, and game audio with Wwise and Unreal Engine. Based in Italy, working remotely.">
@@ -14,207 +14,183 @@
   <meta property="og:image" content="https://nicoloparacchini.it/assets/img/opt/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
   <script src="assets/js/site.js" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Nicolò Paracchini", "jobTitle": "Audio engineer and technical sound designer", "url": "https://nicoloparacchini.it/", "address": {"@type": "PostalAddress", "addressLocality": "Novara", "addressCountry": "IT"}, "sameAs": ["https://www.instagram.com/nicolo.paracchini/", "https://www.linkedin.com/in/nicol%C3%B2-paracchini-90a537166/"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Nicolò Paracchini", "jobTitle": "Audio engineer and technical sound designer", "url": "https://nicoloparacchini.it/", "address": {"@type": "PostalAddress", "addressLocality": "Novara", "addressCountry": "IT"}}</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#top">Nicolò Paracchini</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="brand" href="#top"><img src="assets/img/opt/logo.webp" alt="Nicolò Paracchini, home" width="520" height="117"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><i></i><i></i></button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#listen">Before and after</a>
-      <a href="#games">Game audio</a>
-      <a href="works.html">Works</a>
-      <a href="about.html">About</a>
-      <a class="btn btn-main" href="#contact">Contact</a>
+      <a href="#listen" style="--n:0" data-s="listen">Listen</a>
+      <a href="#records" style="--n:1" data-s="records">Records</a>
+      <a href="#games" style="--n:2" data-s="games">Games</a>
+      <a href="works.html" style="--n:3">Works</a>
+      <a href="about.html" style="--n:4">About</a>
+      <a class="btn btn-main" style="--n:5" href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 <main id="main">
 
-<section class="hero dark">
-  <img class="hero-photo" src="assets/img/opt/studio.webp" srcset="assets/img/opt/studio-800.webp 800w, assets/img/opt/studio.webp 1500w" sizes="(max-width:820px) 100vw, 62vw" width="1500" height="1000" alt="Nicolò Paracchini at his mixing desk, seen from behind" fetchpriority="high">
+<section class="hero">
+  <div class="hero-bg"><img src="assets/img/opt/studio.webp" srcset="assets/img/opt/studio-800.webp 800w, assets/img/opt/studio.webp 1500w, assets/img/opt/studio-2100.webp 2100w" sizes="100vw" width="1500" height="1000" alt="Nicolò Paracchini at his mixing desk, seen from behind" fetchpriority="high"></div>
   <div class="wrap">
-    <div class="hero-copy">
-      <h1>Heavy records that hit hard. Game worlds that feel alive.</h1>
-      <p class="lead">I’m Nicolò Paracchini, an audio engineer and technical sound designer in Novara, Italy. I work remotely with bands, podcasters and game studios.</p>
-      <div class="actions">
-        <a class="btn btn-main" href="#listen">Hear before and after</a>
-        <a class="btn btn-line" href="#games">See game audio</a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap" id="listen" style="padding-bottom:clamp(3rem,7vw,6rem)">
-    <div class="deck" id="deck">
-      <div class="deck-top">
-        <h2>Raw on top, finished below</h2>
-        <div class="tracks" role="group" aria-label="Track">
-          <button type="button" aria-pressed="true">Deathcore drums, recorded and mixed</button>
-          <button type="button" aria-pressed="false">Funk fusion, live session</button>
-          <button type="button" aria-pressed="false">Podcast, full production</button>
-        </div>
-      </div>
-      <div class="wave"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the track"></div>
-      <div class="deck-ctl">
-        <button class="play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
-        <div class="ab" role="group" aria-label="Version"><button type="button" data-mode="raw" aria-pressed="false">Raw</button><button type="button" data-mode="final" aria-pressed="true">Finished</button></div>
-        <span class="time">0:00</span>
-      </div>
-      <script type="application/json" id="deck-data">[{"src":"assets/css/audio/drown","length":234.67,"raw":[13,1,0,9,7,1,1,13,2,1,3,13,1,0,0,15,14,14,16,15,15,15,16,21,21,19,19,20,20,8,14,20,15,19,17,17,17,19,18,14,19,14,14,9,18,12,14,11,15,14,13,19,16,14,8,18,11,14,20,16,24,24,19,19,24,24,17,22,24,21,20,25,24,15,17,17,18,18,20,26,22,15,15,17,18,18,23,28,17,17,18,21,24,25,17,21,20,13,14,19,14,16,14,18,14,14,17,18,13,19,14,18,17,1,0,0,0,0,5,21,16,21,19,18,18,16,20,21,19,15,21,15,14,11,21,19,20,18,21,19,19,21,18,21,14,21,11,14,12,18,18,19,17,17,25,21,19,18,21,15,18,21,26,19,24,26,26,19,21,27,26,18,22,24,24,19,28,27,15,15,26,17,20,20,14,13,17,15,15,18,19,23,23,12,14,13,15,20,19,18,16,15,11,16,15,9,12,14,15,14,21,14,12,18,20,11,0,0,0,0],"final":[35,2,1,23,26,3,4,36,5,3,8,36,3,1,0,46,56,56,61,55,55,57,63,75,77,76,75,74,75,36,54,73,59,70,61,65,65,73,68,55,72,56,38,38,65,43,42,36,58,49,45,69,59,41,36,61,40,48,69,60,90,91,74,75,98,83,64,78,98,89,73,87,100,62,65,65,62,60,66,89,85,58,64,66,54,56,81,91,67,61,74,72,81,90,56,83,72,51,57,65,59,66,62,59,61,55,62,60,58,66,59,61,53,4,1,0,0,0,34,75,56,76,58,67,62,62,66,66,69,59,73,50,38,41,65,59,70,53,66,62,61,67,58,70,55,71,46,41,47,63,69,72,54,69,98,83,73,69,75,53,55,90,95,67,87,97,92,72,84,97,84,64,82,97,83,73,89,79,61,37,96,66,83,66,36,49,58,64,36,68,63,77,72,63,58,51,48,70,68,65,45,43,40,52,54,32,38,59,57,52,77,39,43,55,57,44,6,2,0,0]},{"src":"assets/css/audio/localz","length":312.29,"raw":[34,23,14,5,22,19,18,35,33,25,26,28,35,21,37,33,30,29,27,28,27,27,12,18,10,16,7,16,29,24,21,11,22,9,19,21,41,51,44,55,49,57,55,47,52,41,50,41,32,36,42,40,33,42,34,44,31,34,25,33,24,42,26,30,43,33,35,7,26,20,40,44,45,31,18,46,58,29,30,37,45,25,50,64,52,45,36,56,47,37,49,46,48,44,51,50,48,62,47,38,52,49,36,37,31,41,33,53,36,34,50,34,36,32,48,37,38,50,36,42,32,51,47,44,58,67,59,56,61,68,44,57,53,50,46,62,76,52,60,48,47,43,45,19,25,23,15,19,16,30,16,21,10,28,19,18,28,31,41,44,43,63,49,74,67,81,67,74,74,80,83,69,73,72,74,68,77,80,71,83,75,74,71,76,84,94,73,90,91,78,79,82,88,71,67,73,78,66,76,83,75,55,41,35,28,47,37,25,22,30,23,18,14,10,5,3,1,0,0,0],"final":[34,22,23,13,26,25,37,52,58,52,59,57,65,54,70,60,58,61,55,58,60,60,33,51,34,48,23,54,61,56,53,47,56,30,59,51,68,84,77,88,74,85,86,63,82,75,86,74,73,72,69,67,69,72,74,82,79,74,54,78,64,77,66,68,79,61,63,18,47,38,86,82,63,72,61,79,91,80,63,56,73,72,83,95,90,79,65,82,80,78,84,86,78,66,80,87,82,88,85,72,73,73,82,81,72,83,73,85,77,76,86,84,78,59,69,60,60,77,51,66,64,70,67,71,78,64,79,81,89,92,79,85,85,80,81,86,91,81,86,88,83,80,68,46,75,57,49,57,56,66,35,69,39,73,55,66,63,60,80,79,76,89,79,97,80,94,82,88,86,88,92,92,89,92,92,91,92,94,95,95,93,89,89,92,95,97,95,100,97,89,91,97,95,96,92,92,90,86,96,94,99,89,90,81,67,87,81,77,69,70,54,55,42,35,20,9,4,1,0,0]},{"src":"assets/css/audio/bordone","length":78.74,"raw":[0,0,0,0,16,39,31,24,29,33,22,30,32,23,24,9,0,0,0,25,30,23,22,27,14,23,31,30,19,28,30,17,21,26,28,20,8,0,21,28,22,30,14,3,2,26,12,30,19,14,0,0,0,0,0,0,0,0,0,25,30,33,23,27,26,26,26,23,7,0,0,0,0,20,32,28,33,26,27,27,25,32,27,22,11,19,29,21,23,23,22,20,23,21,22,5,0,16,29,21,28,6,16,26,27,2,11,36,29,24,16,10,0,0,35,32,35,23,22,10,24,29,32,31,25,25,23,27,21,19,23,22,16,14,23,16,19,0,0,20,15,16,12,11,2,0,0,0,0,0,0,0,0,0,16,31,27,33,28,22,27,30,15,9,0,0,23,28,25,19,25,13,0,0,0,31,31,27,21,26,29,27,26,26,27,11,0,12,25,23,34,15,0,0,0,0,20,35,26,24,24,28,26,16,28,24,32,29,23,26,23,24,24,26,21,16,9,0,0,0],"final":[0,19,20,20,41,100,83,67,82,95,57,80,87,66,68,34,34,13,29,69,80,62,63,70,48,65,84,81,56,71,80,53,63,72,77,60,38,34,57,78,66,82,46,32,26,75,40,81,57,70,49,16,3,2,1,2,8,12,15,66,84,83,62,70,71,70,72,63,29,22,18,17,16,55,85,73,83,69,73,76,70,83,73,61,34,54,76,57,64,60,62,60,67,58,64,25,23,54,79,63,79,31,52,71,78,24,35,92,82,74,55,36,20,11,92,82,87,63,56,32,64,75,84,82,64,68,61,69,56,52,59,64,40,41,62,46,53,13,15,80,62,63,63,56,16,4,0,0,0,0,42,38,5,2,44,83,74,87,72,55,74,88,57,30,4,2,59,76,67,51,70,48,37,43,7,82,82,76,54,69,74,69,71,84,77,34,4,35,63,69,89,41,27,40,54,45,61,92,67,62,61,74,66,41,72,73,87,83,63,70,60,63,65,71,60,49,42,41,40,4]}]</script>
-    </div>
+    <h1 aria-label="Nicolò Paracchini"><span aria-hidden="true"><b>Nicolò</b></span> <span aria-hidden="true"><b>Paracchini</b></span></h1>
+    <p class="role fade">Audio Engineer &amp; Technical Sound Designer</p>
+    <p class="line fade d2">Heavy records that hit hard. Game worlds that feel alive.</p>
+    <div class="actions fade d3"><a class="btn btn-main" href="#listen">Hear the difference</a><a class="btn" href="#contact">Start a project</a></div>
   </div>
 </section>
 
-<section class="band" id="records">
-  <div class="wrap">
-    <article class="feature">
-      <a href="https://youtu.be/5_J-ZtFKrsI" target="_blank" rel="noopener" aria-label="Listen to Drown In Sulphur on YouTube"><img src="assets/img/opt/disn.webp" alt="Cover of Strix by Drown In Sulphur" width="640" height="640" loading="lazy"></a>
-      <div>
-        <h2>Drown In Sulphur, Strix</h2>
-        <p>My latest record, out in 2026. I produced, recorded, edited, mixed and mastered the whole album.</p>
-        <a class="btn btn-line" href="https://youtu.be/5_J-ZtFKrsI" target="_blank" rel="noopener">Listen on YouTube</a>
-      </div>
-    </article>
-    <ul class="grid">
-<li class="work" data-tags="records"><a href="https://youtu.be/SyBVoareDvo" target="_blank" rel="noopener"><img src="assets/img/opt/goat.webp" alt="" width="400" height="400" loading="lazy"><span class="name">SplatterGoat</span><span class="title">Goatkill</span><span class="role">Recorded, edited, mixed and mastered, 2026</span></a></li>
-<li class="work" data-tags="records"><a href="https://youtu.be/n1lhAu9Nl44" target="_blank" rel="noopener"><img src="assets/img/opt/meph.webp" alt="" width="400" height="400" loading="lazy"><span class="name">Scythe of Mephisto</span><span class="title">Till Life Do Us Part</span><span class="role">Recorded, edited, mixed and mastered, 2026</span></a></li>
-<li class="work" data-tags="records composition"><a href="https://youtu.be/Zq-rbbRUamg" target="_blank" rel="noopener"><img src="assets/img/opt/amalekim.webp" alt="" width="400" height="400" loading="lazy"><span class="name">Amalekim</span><span class="title">Shir Hashirim (LP)</span><span class="role">Produced, recorded, edited, mixed and mastered, 2025</span></a></li>
-<li class="work" data-tags="records"><a href="https://youtu.be/VFoJnMoYQAk" target="_blank" rel="noopener"><img src="assets/img/opt/morcolac2.webp" alt="" width="400" height="400" loading="lazy"><span class="name">Morcolac</span><span class="title">Sanguinaria (LP)</span><span class="role">Recorded, edited, mixed and mastered, 2025</span></a></li>
-<li class="work" data-tags="records"><a href="https://youtu.be/A5WoPD1lQt0" target="_blank" rel="noopener"><img src="assets/img/opt/tide7.webp" alt="" width="400" height="400" loading="lazy"><span class="name">TIDE7</span><span class="title">Rinse and Repeat (EP)</span><span class="role">Edited, mixed and mastered, 2025</span></a></li>
-<li class="work" data-tags="records"><a href="https://youtu.be/AkaqeVI0Zf0" target="_blank" rel="noopener"><img src="assets/img/opt/blackraptus.webp" alt="" width="400" height="400" loading="lazy"><span class="name">Black Raptus</span><span class="title">Like a Sharp Blade (LP)</span><span class="role">Recorded, edited, mixed and mastered, 2024</span></a></li>
-<li class="work" data-tags="records"><a href="https://youtu.be/0Zvl5Y06yoQ" target="_blank" rel="noopener"><img src="assets/img/opt/berry2.webp" alt="" width="400" height="400" loading="lazy"><span class="name">Berry</span><span class="title">Diabolik ft Vacca</span><span class="role">Recorded, edited, mixed and mastered, 2023</span></a></li>
-<li class="work" data-tags="podcasts composition"><a href="https://open.spotify.com/show/1nN9cxOburHjLKCXFpbPS4" target="_blank" rel="noopener"><img src="assets/img/opt/nsmn.webp" alt="" width="400" height="400" loading="lazy"><span class="name">Non Succede Mai Niente</span><span class="title">Podcast</span><span class="role">Produced, recorded, edited, mixed and mastered, 2025</span></a></li>
-    </ul>
-    <p class="more"><a class="btn btn-line" href="works.html">See all 41 works</a></p>
+<div class="wrap"><dl class="stats rv">
+  <div><dt>years in audio</dt><dd data-n="15" data-p="+">15+</dd></div>
+  <div><dt>artists recorded and worked with</dt><dd data-n="3000" data-p="+">3,000+</dd></div>
+  <div><dt>released games</dt><dd data-n="6">6</dd></div>
+  <div><dt>works in the portfolio</dt><dd data-n="41">41</dd></div>
+</dl></div>
+
+<section class="band"><div class="wrap">
+  <div class="head rv"><h2>What are you working on?</h2></div>
+  <div class="paths">
+    <article class="path spot rv l"><h3>Music and podcasts</h3><p>From the first demo to the final master, in the studio or on stage.</p>
+      <ul><li><strong>Mixing and mastering</strong>Punchy, clear mixes that translate everywhere.</li><li><strong>Recording and editing</strong>Studio recording, vocal tuning and session cleanup.</li><li><strong>Production and songwriting</strong>Rough demos turned into finished songs.</li><li><strong>Podcast production</strong>Recording, editing, mixing and original music.</li><li><strong>Live sound</strong>Front of house and monitors for venues, events and tours.</li></ul>
+      <a class="btn" href="#listen">Listen to my mixes</a></article>
+    <article class="path spot rv r"><h3>Games and media</h3><p>Sound that reacts to the player, built inside the engine.</p>
+      <ul><li><strong>Sound design</strong>Effects, foley, interface sounds and ambiences.</li><li><strong>Interactive audio</strong>Implementation in Wwise and Unreal Engine.</li><li><strong>Original music</strong>Scores for games, trailers and video.</li><li><strong>Trailers</strong>Music, sound design and mix for picture.</li></ul>
+      <a class="btn" href="#games">Watch my game audio</a></article>
   </div>
+</div></section>
+
+<section class="band" id="listen" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><h2>Hear the difference</h2><p>Press play, then switch between the raw recording and the finished master.</p></div>
+  <div class="deck rv z" id="deck">
+    <div class="tracks" role="group" aria-label="Track">
+      <button type="button" aria-pressed="true"><strong>Deathcore drums</strong><span>Recording and mix</span></button>
+      <button type="button" aria-pressed="false"><strong>Funk fusion, live</strong><span>Live recording and mix</span></button>
+      <button type="button" aria-pressed="false"><strong>Podcast</strong><span>Full production</span></button>
+    </div>
+    <div class="wave"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the track"></div>
+    <div class="deck-ctl">
+      <button class="play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5l14 8.5-14 8.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+      <div class="ab" role="group" aria-label="Version"><button type="button" data-mode="raw" aria-pressed="false">Raw</button><button type="button" data-mode="final" aria-pressed="true">Final</button></div>
+      <span class="time">0:00</span>
+    </div>
+    <script type="application/json" id="deck-data">[{"src":"assets/css/audio/drown","length":234.67,"raw":[13,1,0,9,7,1,1,13,2,1,3,13,1,0,0,15,14,14,16,15,15,15,16,21,21,19,19,20,20,8,14,20,15,19,17,17,17,19,18,14,19,14,14,9,18,12,14,11,15,14,13,19,16,14,8,18,11,14,20,16,24,24,19,19,24,24,17,22,24,21,20,25,24,15,17,17,18,18,20,26,22,15,15,17,18,18,23,28,17,17,18,21,24,25,17,21,20,13,14,19,14,16,14,18,14,14,17,18,13,19,14,18,17,1,0,0,0,0,5,21,16,21,19,18,18,16,20,21,19,15,21,15,14,11,21,19,20,18,21,19,19,21,18,21,14,21,11,14,12,18,18,19,17,17,25,21,19,18,21,15,18,21,26,19,24,26,26,19,21,27,26,18,22,24,24,19,28,27,15,15,26,17,20,20,14,13,17,15,15,18,19,23,23,12,14,13,15,20,19,18,16,15,11,16,15,9,12,14,15,14,21,14,12,18,20,11,0,0,0,0],"final":[35,2,1,23,26,3,4,36,5,3,8,36,3,1,0,46,56,56,61,55,55,57,63,75,77,76,75,74,75,36,54,73,59,70,61,65,65,73,68,55,72,56,38,38,65,43,42,36,58,49,45,69,59,41,36,61,40,48,69,60,90,91,74,75,98,83,64,78,98,89,73,87,100,62,65,65,62,60,66,89,85,58,64,66,54,56,81,91,67,61,74,72,81,90,56,83,72,51,57,65,59,66,62,59,61,55,62,60,58,66,59,61,53,4,1,0,0,0,34,75,56,76,58,67,62,62,66,66,69,59,73,50,38,41,65,59,70,53,66,62,61,67,58,70,55,71,46,41,47,63,69,72,54,69,98,83,73,69,75,53,55,90,95,67,87,97,92,72,84,97,84,64,82,97,83,73,89,79,61,37,96,66,83,66,36,49,58,64,36,68,63,77,72,63,58,51,48,70,68,65,45,43,40,52,54,32,38,59,57,52,77,39,43,55,57,44,6,2,0,0]},{"src":"assets/css/audio/localz","length":312.29,"raw":[34,23,14,5,22,19,18,35,33,25,26,28,35,21,37,33,30,29,27,28,27,27,12,18,10,16,7,16,29,24,21,11,22,9,19,21,41,51,44,55,49,57,55,47,52,41,50,41,32,36,42,40,33,42,34,44,31,34,25,33,24,42,26,30,43,33,35,7,26,20,40,44,45,31,18,46,58,29,30,37,45,25,50,64,52,45,36,56,47,37,49,46,48,44,51,50,48,62,47,38,52,49,36,37,31,41,33,53,36,34,50,34,36,32,48,37,38,50,36,42,32,51,47,44,58,67,59,56,61,68,44,57,53,50,46,62,76,52,60,48,47,43,45,19,25,23,15,19,16,30,16,21,10,28,19,18,28,31,41,44,43,63,49,74,67,81,67,74,74,80,83,69,73,72,74,68,77,80,71,83,75,74,71,76,84,94,73,90,91,78,79,82,88,71,67,73,78,66,76,83,75,55,41,35,28,47,37,25,22,30,23,18,14,10,5,3,1,0,0,0],"final":[34,22,23,13,26,25,37,52,58,52,59,57,65,54,70,60,58,61,55,58,60,60,33,51,34,48,23,54,61,56,53,47,56,30,59,51,68,84,77,88,74,85,86,63,82,75,86,74,73,72,69,67,69,72,74,82,79,74,54,78,64,77,66,68,79,61,63,18,47,38,86,82,63,72,61,79,91,80,63,56,73,72,83,95,90,79,65,82,80,78,84,86,78,66,80,87,82,88,85,72,73,73,82,81,72,83,73,85,77,76,86,84,78,59,69,60,60,77,51,66,64,70,67,71,78,64,79,81,89,92,79,85,85,80,81,86,91,81,86,88,83,80,68,46,75,57,49,57,56,66,35,69,39,73,55,66,63,60,80,79,76,89,79,97,80,94,82,88,86,88,92,92,89,92,92,91,92,94,95,95,93,89,89,92,95,97,95,100,97,89,91,97,95,96,92,92,90,86,96,94,99,89,90,81,67,87,81,77,69,70,54,55,42,35,20,9,4,1,0,0]},{"src":"assets/css/audio/bordone","length":78.74,"raw":[0,0,0,0,16,39,31,24,29,33,22,30,32,23,24,9,0,0,0,25,30,23,22,27,14,23,31,30,19,28,30,17,21,26,28,20,8,0,21,28,22,30,14,3,2,26,12,30,19,14,0,0,0,0,0,0,0,0,0,25,30,33,23,27,26,26,26,23,7,0,0,0,0,20,32,28,33,26,27,27,25,32,27,22,11,19,29,21,23,23,22,20,23,21,22,5,0,16,29,21,28,6,16,26,27,2,11,36,29,24,16,10,0,0,35,32,35,23,22,10,24,29,32,31,25,25,23,27,21,19,23,22,16,14,23,16,19,0,0,20,15,16,12,11,2,0,0,0,0,0,0,0,0,0,16,31,27,33,28,22,27,30,15,9,0,0,23,28,25,19,25,13,0,0,0,31,31,27,21,26,29,27,26,26,27,11,0,12,25,23,34,15,0,0,0,0,20,35,26,24,24,28,26,16,28,24,32,29,23,26,23,24,24,26,21,16,9,0,0,0],"final":[0,19,20,20,41,100,83,67,82,95,57,80,87,66,68,34,34,13,29,69,80,62,63,70,48,65,84,81,56,71,80,53,63,72,77,60,38,34,57,78,66,82,46,32,26,75,40,81,57,70,49,16,3,2,1,2,8,12,15,66,84,83,62,70,71,70,72,63,29,22,18,17,16,55,85,73,83,69,73,76,70,83,73,61,34,54,76,57,64,60,62,60,67,58,64,25,23,54,79,63,79,31,52,71,78,24,35,92,82,74,55,36,20,11,92,82,87,63,56,32,64,75,84,82,64,68,61,69,56,52,59,64,40,41,62,46,53,13,15,80,62,63,63,56,16,4,0,0,0,0,42,38,5,2,44,83,74,87,72,55,74,88,57,30,4,2,59,76,67,51,70,48,37,43,7,82,82,76,54,69,74,69,71,84,77,34,4,35,63,69,89,41,27,40,54,45,61,92,67,62,61,74,66,41,72,73,87,83,63,70,60,63,65,71,60,49,42,41,40,4]}]</script>
+  </div>
+</div></section>
+
+<section class="band" id="records" style="padding-top:0"><div class="wrap">
+  <article class="feature rv z">
+    <img class="feature-bg" src="assets/img/opt/disn.webp" alt="" loading="lazy">
+    <a class="cover" href="https://youtu.be/5_J-ZtFKrsI" target="_blank" rel="noopener" aria-label="Listen to Drown In Sulphur on YouTube"><img src="assets/img/opt/disn.webp" alt="Cover of Strix by Drown In Sulphur" width="640" height="640" loading="lazy"></a>
+    <div><h2>Drown In Sulphur, Strix</h2><p>My latest record, out in 2026. I recorded, produced, mixed and mastered the whole album.</p><a class="btn btn-main" href="https://youtu.be/5_J-ZtFKrsI" target="_blank" rel="noopener">Listen on YouTube</a></div>
+  </article></div>
+  <div class="strip rv"><ul>
+<li class="work" data-tags="records"><a href="https://youtu.be/SyBVoareDvo" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/goat.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">SplatterGoat</span><span class="title">Goatkill</span><span class="role-t">Recorded, edited, mixed and mastered, 2026</span></a></li>
+<li class="work" data-tags="records"><a href="https://youtu.be/n1lhAu9Nl44" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/meph.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Scythe of Mephisto</span><span class="title">Till Life Do Us Part</span><span class="role-t">Recorded, edited, mixed and mastered, 2026</span></a></li>
+<li class="work" data-tags="records composition"><a href="https://youtu.be/Zq-rbbRUamg" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/amalekim.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Amalekim</span><span class="title">Shir Hashirim (LP)</span><span class="role-t">Produced, recorded, edited, mixed and mastered, 2025</span></a></li>
+<li class="work" data-tags="records"><a href="https://youtu.be/VFoJnMoYQAk" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/morcolac2.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Morcolac</span><span class="title">Sanguinaria (LP)</span><span class="role-t">Recorded, edited, mixed and mastered, 2025</span></a></li>
+<li class="work" data-tags="records"><a href="https://youtu.be/A5WoPD1lQt0" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/tide7.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">TIDE7</span><span class="title">Rinse and Repeat (EP)</span><span class="role-t">Edited, mixed and mastered, 2025</span></a></li>
+<li class="work" data-tags="records"><a href="https://youtu.be/AkaqeVI0Zf0" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/blackraptus.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Black Raptus</span><span class="title">Like a Sharp Blade (LP)</span><span class="role-t">Recorded, edited, mixed and mastered, 2024</span></a></li>
+<li class="work" data-tags="records"><a href="https://youtu.be/0Zvl5Y06yoQ" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/berry2.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Berry</span><span class="title">Diabolik ft Vacca</span><span class="role-t">Recorded, edited, mixed and mastered, 2023</span></a></li>
+<li class="work" data-tags="podcasts composition"><a href="https://open.spotify.com/show/1nN9cxOburHjLKCXFpbPS4" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/nsmn.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Non Succede Mai Niente</span><span class="title">Podcast</span><span class="role-t">Produced, recorded, edited, mixed and mastered, 2025</span></a></li>
+<li class="work" data-tags="records"><a href="https://youtu.be/Kh4g6Y_6EYM" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/ticinum.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Ticinum</span><span class="title">Voces Antiqui Sanguinis (EP)</span><span class="role-t">Recorded, edited, mixed and mastered, 2024</span></a></li>
+<li class="work" data-tags="records composition"><a href="https://youtu.be/IsVx2F4xjQ0" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/crisalide.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Locus Animæ</span><span class="title">Buio (LP)</span><span class="role-t">Produced, recorded, edited, mixed and mastered, 2023</span></a></li>
+<li class="work" aria-hidden="true" data-tags="records"><a tabindex="-1" href="https://youtu.be/SyBVoareDvo" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/goat.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">SplatterGoat</span><span class="title">Goatkill</span><span class="role-t">Recorded, edited, mixed and mastered, 2026</span></a></li>
+<li class="work" aria-hidden="true" data-tags="records"><a tabindex="-1" href="https://youtu.be/n1lhAu9Nl44" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/meph.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Scythe of Mephisto</span><span class="title">Till Life Do Us Part</span><span class="role-t">Recorded, edited, mixed and mastered, 2026</span></a></li>
+<li class="work" aria-hidden="true" data-tags="records composition"><a tabindex="-1" href="https://youtu.be/Zq-rbbRUamg" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/amalekim.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Amalekim</span><span class="title">Shir Hashirim (LP)</span><span class="role-t">Produced, recorded, edited, mixed and mastered, 2025</span></a></li>
+<li class="work" aria-hidden="true" data-tags="records"><a tabindex="-1" href="https://youtu.be/VFoJnMoYQAk" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/morcolac2.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Morcolac</span><span class="title">Sanguinaria (LP)</span><span class="role-t">Recorded, edited, mixed and mastered, 2025</span></a></li>
+<li class="work" aria-hidden="true" data-tags="records"><a tabindex="-1" href="https://youtu.be/A5WoPD1lQt0" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/tide7.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">TIDE7</span><span class="title">Rinse and Repeat (EP)</span><span class="role-t">Edited, mixed and mastered, 2025</span></a></li>
+<li class="work" aria-hidden="true" data-tags="records"><a tabindex="-1" href="https://youtu.be/AkaqeVI0Zf0" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/blackraptus.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Black Raptus</span><span class="title">Like a Sharp Blade (LP)</span><span class="role-t">Recorded, edited, mixed and mastered, 2024</span></a></li>
+<li class="work" aria-hidden="true" data-tags="records"><a tabindex="-1" href="https://youtu.be/0Zvl5Y06yoQ" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/berry2.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Berry</span><span class="title">Diabolik ft Vacca</span><span class="role-t">Recorded, edited, mixed and mastered, 2023</span></a></li>
+<li class="work" aria-hidden="true" data-tags="podcasts composition"><a tabindex="-1" href="https://open.spotify.com/show/1nN9cxOburHjLKCXFpbPS4" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/nsmn.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Non Succede Mai Niente</span><span class="title">Podcast</span><span class="role-t">Produced, recorded, edited, mixed and mastered, 2025</span></a></li>
+<li class="work" aria-hidden="true" data-tags="records"><a tabindex="-1" href="https://youtu.be/Kh4g6Y_6EYM" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/ticinum.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Ticinum</span><span class="title">Voces Antiqui Sanguinis (EP)</span><span class="role-t">Recorded, edited, mixed and mastered, 2024</span></a></li>
+<li class="work" aria-hidden="true" data-tags="records composition"><a tabindex="-1" href="https://youtu.be/IsVx2F4xjQ0" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/crisalide.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Locus Animæ</span><span class="title">Buio (LP)</span><span class="role-t">Produced, recorded, edited, mixed and mastered, 2023</span></a></li>
+  </ul></div>
+  <p class="center rv"><a class="btn" href="works.html">See all 41 works</a></p>
 </section>
 
-<section class="band dark" id="games">
-  <div class="wrap">
-    <div class="intro-row">
-      <h2>Six released games, plus one of my own</h2>
-      <p class="lead">I design the sounds, write the music and build the interactive audio in Wwise and Unreal Engine.</p>
-    </div>
-    <ul class="grid games-row">
-<li class="work" data-tags="games"><a href="https://store.steampowered.com/app/2587590/Iridio/" target="_blank" rel="noopener"><img src="assets/img/opt/iridio.webp" alt="" width="400" height="400" loading="lazy"><span class="name">Iridio</span><span class="role">Game audio, trailers and media, 2025</span></a></li>
-<li class="work" data-tags="games"><a href="https://store.steampowered.com/app/1709510/Remoteness/" target="_blank" rel="noopener"><img src="assets/img/opt/remoteness2.webp" alt="" width="400" height="400" loading="lazy"><span class="name">Remoteness</span><span class="role">Game audio, trailers and media, 2022</span></a></li>
-<li class="work" data-tags="games"><a href="https://store.steampowered.com/app/1078670/Another_Dawn/" target="_blank" rel="noopener"><img src="assets/img/opt/ad.webp" alt="" width="400" height="400" loading="lazy"><span class="name">Another Dawn</span><span class="role">Game audio, trailers and media, 2020</span></a></li>
-<li class="work" data-tags="games"><a href="https://www.meta.com/it-it/experiences/the-asylum/2955928654482306/" target="_blank" rel="noopener"><img src="assets/img/opt/asylum.webp" alt="" width="400" height="400" loading="lazy"><span class="name">The Asylum VR</span><span class="role">Game audio, trailers and media, 2019</span></a></li>
-<li class="work" data-tags="games"><a href="https://www.meta.com/it-it/experiences/commando/2084584448328325/" target="_blank" rel="noopener"><img src="assets/img/opt/commando.webp" alt="" width="400" height="400" loading="lazy"><span class="name">Commando VR</span><span class="role">Game audio, trailers and media, 2019</span></a></li>
-<li class="work" data-tags="games"><a href="https://store.steampowered.com/app/979890/Allisons_Diary_Rebirth/" target="_blank" rel="noopener"><img src="assets/img/opt/adr.webp" alt="" width="400" height="400" loading="lazy"><span class="name">Allison’s Diary: Rebirth</span><span class="role">Game audio, trailers and media, 2018</span></a></li>
-    </ul>
-    
+<section class="band" id="games" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><h2>Game audio</h2><p>Six released games, one horror game I built myself, and two redesigns you can remix below.</p></div>
+  <ul class="grid games-row">
+<li class="work rv" style="--i:0" data-tags="games"><a href="https://store.steampowered.com/app/2587590/Iridio/" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/iridio.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Iridio</span><span class="role-t">Game audio, trailers and media, 2025</span></a></li>
+<li class="work rv" style="--i:1" data-tags="games"><a href="https://store.steampowered.com/app/1709510/Remoteness/" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/remoteness2.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Remoteness</span><span class="role-t">Game audio, trailers and media, 2022</span></a></li>
+<li class="work rv" style="--i:2" data-tags="games"><a href="https://store.steampowered.com/app/1078670/Another_Dawn/" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/ad.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Another Dawn</span><span class="role-t">Game audio, trailers and media, 2020</span></a></li>
+<li class="work rv" style="--i:3" data-tags="games"><a href="https://www.meta.com/it-it/experiences/the-asylum/2955928654482306/" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/asylum.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">The Asylum VR</span><span class="role-t">Game audio, trailers and media, 2019</span></a></li>
+<li class="work rv" style="--i:4" data-tags="games"><a href="https://www.meta.com/it-it/experiences/commando/2084584448328325/" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/commando.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Commando VR</span><span class="role-t">Game audio, trailers and media, 2019</span></a></li>
+<li class="work rv" style="--i:5" data-tags="games"><a href="https://store.steampowered.com/app/979890/Allisons_Diary_Rebirth/" target="_blank" rel="noopener"><span class="pic"><img src="assets/img/opt/adr.webp" alt="" width="400" height="400" loading="lazy"></span><span class="name">Allison’s Diary: Rebirth</span><span class="role-t">Game audio, trailers and media, 2018</span></a></li>
+  </ul>
+  
     <article class="reel" id="highway-to-hell">
-      <div>
-        <video controls playsinline preload="none" poster="assets/img/opt/HTH-poster.jpg" width="1280" height="720" aria-label="Highway to Hell video"><source src="assets/video/HTH-web.mp4" type="video/mp4"></video>
-      </div>
-      <div>
-        <h3>Highway to Hell</h3>
-        <p class="kind">My own horror mini-game</p>
-        <p>I built the whole game in Unreal Engine 5. The sound design and music are original, and every sound runs through Wwise, reacting to where you are and what you do.</p>
-        <p class="tools">Made with Unreal Engine 5, Wwise, Cubase, Photoshop and ElevenLabs.</p>
+      <div class="reel-head rv"><div><h3>Highway to Hell</h3><p class="kind">My own horror game</p></div><div><p>I built the whole game in Unreal Engine 5, with original sound design and music. Every sound runs through Wwise and reacts to where you are and what you do.</p><p class="tools">Made with Unreal Engine 5, Wwise, Cubase, Photoshop and ElevenLabs.</p></div></div>
+      <div class="console rv z">
+        <video controls playsinline preload="none" poster="assets/img/opt/HTH-poster.jpg" width="1280" height="720" aria-label="Highway to Hell, video"><source src="assets/video/HTH-web.mp4" type="video/mp4"></video>
       </div>
     </article>
-    
+  
     <article class="reel" id="dying-light-2">
-      <div>
-        <video controls playsinline preload="none" poster="assets/img/opt/DL-poster.jpg" width="1280" height="720" aria-label="Dying Light 2 trailer video"><source src="assets/video/DL-web.mp4" type="video/mp4"></video>
-        <div class="stems" role="group" aria-label="What you hear in Dying Light 2 trailer">
-          <button type="button" aria-pressed="true">Full redesign</button>
-          <button type="button" aria-pressed="false" data-src="assets/audio/DLmusic.m4a">Music only</button>
-          <button type="button" aria-pressed="false" data-src="assets/audio/DLsfx.m4a">SFX only</button>
-          <button type="button" aria-pressed="false" data-src="assets/audio/DLvocals.m4a">Voices only</button>
-          <button type="button" aria-pressed="false" data-src="assets/audio/DL-original.m4a">Original audio</button>
+      <div class="reel-head rv"><div><h3>Dying Light 2</h3><p class="kind">Trailer audio redesign, personal project</p></div><div><p>All the audio rebuilt from scratch across 160 tracks. Solo or mute the stems to hear how it fits together.</p><p class="tools">Made with Cubase, foley and field recordings, and ElevenLabs.</p></div></div>
+      <div class="console rv z" data-len="122.68" data-orig="assets/audio/DL-original.m4a">
+        <video controls playsinline preload="none" poster="assets/img/opt/DL-poster.jpg" width="1280" height="720" aria-label="Dying Light 2, video"><source src="assets/video/DL-web.mp4" type="video/mp4"></video><div class="mixer" role="group" aria-label="Mixer for Dying Light 2">
+          <div class="lane-row" data-k="music" data-src="assets/audio/DLmusic.m4a"><strong>Music</strong><div class="sm"><button type="button" class="s" aria-pressed="false" aria-label="Solo Music" title="Solo">S</button><button type="button" class="m" aria-pressed="false" aria-label="Mute Music" title="Mute">M</button></div><div class="lane"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="0" aria-label="Position, Music"></div></div>
+          <div class="lane-row" data-k="sfx" data-src="assets/audio/DLsfx.m4a"><strong>SFX</strong><div class="sm"><button type="button" class="s" aria-pressed="false" aria-label="Solo SFX" title="Solo">S</button><button type="button" class="m" aria-pressed="false" aria-label="Mute SFX" title="Mute">M</button></div><div class="lane"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="0" aria-label="Position, SFX"></div></div>
+          <div class="lane-row" data-k="vocals" data-src="assets/audio/DLvocals.m4a"><strong>Voices</strong><div class="sm"><button type="button" class="s" aria-pressed="false" aria-label="Solo Voices" title="Solo">S</button><button type="button" class="m" aria-pressed="false" aria-label="Mute Voices" title="Mute">M</button></div><div class="lane"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="0" aria-label="Position, Voices"></div></div>
+          <div class="mix-foot"><p>S plays only that track. M silences it.</p><button type="button" class="orig" aria-pressed="false">Compare with original audio</button></div>
+          <script type="application/json">{"music":[0,0,0,0,1,13,29,22,26,21,21,24,23,24,24,25,24,26,25,25,28,21,27,25,25,29,21,27,27,27,29,20,26,26,27,30,24,22,25,24,30,21,21,18,13,16,29,26,16,22,13,14,22,29,23,16,22,14,16,26,32,32,22,20,15,14,29,33,27,22,15,15,21,33,33,21,23,16,15,27,34,28,22,21,17,17,32,36,30,26,20,19,24,39,33,29,48,37,30,58,60,45,55,52,48,46,54,56,56,23,50,58,50,44,64,55,22,56,54,52,46,50,52,49,44,54,51,53,49,29,50,54,34,45,54,49,22,44,87,85,82,79,84,80,82,64,78,84,82,81,76,85,81,68,72,65,65,66,70,71,66,66,68,73,72,69,75,80,80,80,77,82,81,79,79,80,73,44,30,62,78,83,73,76,89,72,82,79,80,77,82,73,21,84,79,76,75,83,67,56,76,81,73,75,89,95,84,59,66,77,51,44,39,33,25,19,10,3,1,2,3,4,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,5,4,4,3,2,1,1,1,1,1,1],"sfx":[0,0,0,0,0,2,7,10,9,11,15,22,22,28,22,21,19,20,18,19,29,24,17,17,18,16,14,16,14,13,8,4,2,2,9,6,10,10,9,8,6,3,4,5,3,2,4,5,3,1,5,8,8,8,57,12,1,5,29,14,14,21,19,13,43,14,19,24,14,20,22,19,11,10,6,7,25,13,25,14,20,21,13,12,13,8,8,9,5,8,8,8,5,2,5,9,26,10,8,53,52,22,17,17,29,62,33,33,27,60,63,52,47,27,47,24,57,10,38,30,21,29,31,16,16,16,26,29,30,47,28,28,29,33,23,49,96,65,72,45,73,62,49,84,44,64,34,36,34,19,39,20,42,63,39,36,38,33,62,30,30,57,44,40,29,50,47,52,49,42,42,29,29,56,28,28,33,31,80,100,74,46,12,50,38,28,51,57,44,44,60,48,37,38,56,71,76,76,75,50,77,66,73,51,27,75,46,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,11,5,13,7,12,15,7,13,15,7,13,6,16,11,9,14,6,5,3,1,1,1,0,0,0,0,0,0,0,0],"vocals":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,17,9,4,9,0,0,0,0,0,0,0,0,0,0,20,37,29,28,3,34,18,21,13,12,27,30,30,28,19,3,12,18,0,6,23,16,2,0,0,18,23,26,36,29,28,32,31,24,11,0,0,20,12,23,11,0,0,0,0,5,14,18,18,5,2,1,0,0,0,2,40,60,49,40,21,33,14,0,18,29,35,5,0,0,17,18,23,33,36,6,30,27,20,28,42,62,30,16,5,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,20,1,0,0,3,24,12,38,66,75,70,68,53,74,70,63,23,63,68,79,55,47,73,69,67,45,91,72,67,60,61,61,52,68,43,0,0,0,0,0,0,0,42,27,34,50,44,31,11,5,58,43,38,20,21,21,0,0,0,1,28,66,78,77,45,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,46,42,59,59,46,41,55,24,71,67,52,29,2,49,59,42,44,13,0,0,0,0,0,0,0,0,0,0,0]}</script>
         </div>
       </div>
-      <div>
-        <h3>Dying Light 2 trailer</h3>
-        <p class="kind">Personal redesign, not a credit on the game</p>
-        <p>I replaced all the audio in the trailer across 160 tracks. Use the buttons under the video to hear each layer alone, or compare it with the original.</p>
-        <p class="tools">Made with Cubase, foley and field recordings, and ElevenLabs.</p>
-      </div>
     </article>
-    
+  
     <article class="reel" id="resident-evil-requiem">
-      <div>
-        <video controls playsinline preload="none" poster="assets/img/opt/RE-poster.jpg" width="1280" height="720" aria-label="Resident Evil Requiem gameplay video"><source src="assets/video/RE-web.mp4" type="video/mp4"></video>
-        <div class="stems" role="group" aria-label="What you hear in Resident Evil Requiem gameplay">
-          <button type="button" aria-pressed="true">Full redesign</button>
-          <button type="button" aria-pressed="false" data-src="assets/audio/REmusic.m4a">Music only</button>
-          <button type="button" aria-pressed="false" data-src="assets/audio/REsfx.m4a">SFX only</button>
-          <button type="button" aria-pressed="false" data-src="assets/audio/REvocals.m4a">Voices only</button>
-          <button type="button" aria-pressed="false" data-src="assets/audio/RE-original.m4a">Original audio</button>
+      <div class="reel-head rv"><div><h3>Resident Evil Requiem</h3><p class="kind">Gameplay audio redesign, personal project</p></div><div><p>A full gameplay sequence rebuilt from scratch, with original music, effects and voices.</p><p class="tools">Made with Cubase, foley and field recordings, and ElevenLabs.</p></div></div>
+      <div class="console rv z" data-len="143.2" data-orig="assets/audio/RE-original.m4a">
+        <video controls playsinline preload="none" poster="assets/img/opt/RE-poster.jpg" width="1280" height="720" aria-label="Resident Evil Requiem, video"><source src="assets/video/RE-web.mp4" type="video/mp4"></video><div class="mixer" role="group" aria-label="Mixer for Resident Evil Requiem">
+          <div class="lane-row" data-k="music" data-src="assets/audio/REmusic.m4a"><strong>Music</strong><div class="sm"><button type="button" class="s" aria-pressed="false" aria-label="Solo Music" title="Solo">S</button><button type="button" class="m" aria-pressed="false" aria-label="Mute Music" title="Mute">M</button></div><div class="lane"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="0" aria-label="Position, Music"></div></div>
+          <div class="lane-row" data-k="sfx" data-src="assets/audio/REsfx.m4a"><strong>SFX</strong><div class="sm"><button type="button" class="s" aria-pressed="false" aria-label="Solo SFX" title="Solo">S</button><button type="button" class="m" aria-pressed="false" aria-label="Mute SFX" title="Mute">M</button></div><div class="lane"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="0" aria-label="Position, SFX"></div></div>
+          <div class="lane-row" data-k="vocals" data-src="assets/audio/REvocals.m4a"><strong>Voices</strong><div class="sm"><button type="button" class="s" aria-pressed="false" aria-label="Solo Voices" title="Solo">S</button><button type="button" class="m" aria-pressed="false" aria-label="Mute Voices" title="Mute">M</button></div><div class="lane"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="0" aria-label="Position, Voices"></div></div>
+          <div class="mix-foot"><p>S plays only that track. M silences it.</p><button type="button" class="orig" aria-pressed="false">Compare with original audio</button></div>
+          <script type="application/json">{"music":[0,0,0,3,4,5,10,14,24,24,24,22,23,28,25,31,43,44,38,53,55,67,66,72,86,83,85,74,86,79,84,83,83,79,90,77,82,87,90,48,32,39,50,47,2,1,1,7,0,0,15,16,18,19,20,21,21,21,21,22,22,24,23,24,20,24,25,27,35,47,54,51,51,55,60,53,51,42,34,38,35,46,60,39,46,43,36,41,47,53,45,46,54,45,43,27,37,51,53,48,42,45,34,36,49,71,73,70,50,47,50,51,57,61,67,58,48,40,58,51,71,59,74,54,45,40,52,43,61,56,55,57,51,41,43,41,55,53,48,36,41,32,31,42,56,54,53,56,40,33,29,46,46,47,45,42,43,42,33,55,49,55,51,46,35,30,46,66,75,66,56,53,51,58,53,57,57,64,59,54,57,48,73,68,79,60,56,50,60,48,53,49,68,53,50,40,41,47,54,47,50,53,49,37,44,49,52,50,45,52,48,40,38,51,56,52,47,35,40,37,31,59,61,42,51,38,49,42,40,72,76,73,50,48,52,61,49,62,60,60,50,47,59,49,87,77,62,58,53,38,29,23,18,9,5,4,2,0,0,0],"sfx":[38,40,13,43,53,11,7,14,18,16,6,5,5,3,4,7,8,59,79,64,68,51,60,53,41,11,45,66,37,47,53,43,39,49,35,56,34,40,39,45,55,25,8,85,39,5,14,24,53,20,29,22,2,16,3,0,0,15,27,3,22,15,26,26,43,28,21,23,31,17,24,26,30,26,10,4,23,22,50,51,21,9,23,36,39,22,22,29,60,36,50,33,2,23,36,50,26,45,44,22,47,39,57,33,37,37,6,2,36,28,60,37,13,21,24,20,65,32,47,45,31,12,26,37,47,55,73,60,49,27,61,38,51,78,43,75,40,22,74,55,49,55,42,43,21,19,47,40,45,38,54,59,67,61,39,29,16,22,66,30,48,17,39,35,51,24,50,39,12,30,42,20,5,5,23,50,50,23,16,0,30,0,12,11,8,10,12,25,34,54,74,78,72,38,43,38,35,20,49,35,33,17,14,39,19,22,58,8,38,17,49,51,6,59,6,25,44,36,40,22,38,10,7,65,6,55,6,12,14,6,5,40,57,9,2,2,3,5,2,5,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"vocals":[0,0,0,0,0,0,0,0,73,62,46,51,39,76,57,55,40,3,0,0,59,33,55,57,11,41,3,67,29,30,53,44,3,70,65,48,48,21,33,32,61,18,0,52,33,10,36,11,57,0,0,5,31,8,31,13,3,21,3,8,8,1,6,1,67,73,46,23,1,0,0,40,69,52,16,0,0,17,80,71,48,76,1,93,61,6,0,43,78,84,68,0,0,0,0,51,3,0,61,46,1,28,69,4,53,44,36,16,40,33,30,0,0,0,67,71,73,66,65,39,59,76,40,31,72,61,26,39,56,45,43,2,61,5,1,69,6,0,0,60,59,68,57,29,0,2,75,5,42,66,15,19,44,59,43,7,33,24,50,1,0,0,9,57,73,51,14,46,10,58,50,1,4,33,21,39,46,0,0,2,40,0,0,0,0,0,0,0,0,0,65,58,47,3,61,50,52,53,77,56,54,57,25,64,64,83,68,75,100,77,73,7,0,68,56,32,35,51,33,14,57,36,40,84,8,51,4,5,6,2,5,56,28,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}</script>
         </div>
       </div>
-      <div>
-        <h3>Resident Evil Requiem gameplay</h3>
-        <p class="kind">Personal redesign, not a credit on the game</p>
-        <p>I rebuilt this gameplay sequence from silence, with original music, effects and voices.</p>
-        <p class="tools">Made with Cubase, foley and field recordings, and ElevenLabs.</p>
-      </div>
     </article>
-  </div>
-</section>
+</div></section>
 
-<section class="band" id="services">
-  <div class="wrap">
-    <div class="intro-row"><h2>What I can do for you</h2></div>
-    <div class="svc">
-      <div><h3>Music and podcasts</h3><dl>
-<div><dt>Mixing and mastering</dt><dd>Clear, punchy mixes that hold up on any system.</dd></div>
-<div><dt>Recording and editing</dt><dd>Studio recording, vocal tuning and session cleanup.</dd></div>
-<div><dt>Production and arrangement</dt><dd>Turning a rough demo into a finished song.</dd></div>
-<div><dt>Composition</dt><dd>Original music and instrumentals built on your ideas.</dd></div>
-<div><dt>Podcast production</dt><dd>Recording, editing, mixing and original music.</dd></div>
-<div><dt>Live sound</dt><dd>Front of house and monitors for venues, events and tours.</dd></div>
-      </dl></div>
-      <div><h3>Games and media</h3><dl>
-<div><dt>Sound design</dt><dd>Effects, foley, interface sounds and ambiences.</dd></div>
-<div><dt>Wwise implementation</dt><dd>Interactive audio built in Wwise and Unreal Engine.</dd></div>
-<div><dt>Game music</dt><dd>Scores that react to what the player does.</dd></div>
-<div><dt>Trailers and video</dt><dd>Music, sound design and mix for picture.</dd></div>
-      </dl></div>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><h2>From the people I’ve worked with</h2></div>
+  <div class="car rv" role="region" aria-label="Reviews">
+    <div class="car-track" tabindex="0">
+<figure class="spot"><blockquote>“Working with Nicolò was an excellent choice. His services offer not only technical professionalism but also incredible creative support, shaping the song in every aspect. His skills and creative input were essential to the Unborn project. Highly recommended if you’re looking for quality and real production support for your music.”</blockquote><figcaption><strong>Stefano Muccio</strong>Unborn, band</figcaption></figure>
+<figure class="spot"><blockquote>“I worked with Nicolò Paracchini on several KR Games projects, where he mainly handled audio design, video and art. His contributions had a big impact on the overall look and feel of the games, and he consistently delivered solid, polished work with great attention to detail. Nicolò is also one of those people who is a pleasure to work with: reliable, easy to communicate with, and always open to feedback. He brought a positive attitude to the team, and I will for sure work with him on future projects.”</blockquote><figcaption><strong>Roberto Comella</strong>KR Games, game studio</figcaption></figure>
+<figure class="spot"><blockquote>“He’s the best person I could have ever wished for to carry a project forward with: patient, endlessly creative, and deeply human in the way he works with others. Always available, ready to spend the whole night working if needed, and able to solve any problem you put in front of him, no matter how complex.”</blockquote><figcaption><strong>Diego Correnti</strong>Non Succede Mai Niente, podcast</figcaption></figure>
+<figure class="spot"><blockquote>“Orchestral arrangements with harmonically perfect writing, plus years of experience in project management with a strong specialization in professional audio.”</blockquote><figcaption><strong>Alessandro di Cursi</strong>Suicide Emotions, band</figcaption></figure>
+<figure class="spot"><blockquote>“Working with Nicolò is effortless because we lock in instantly, and whenever I bring specific ideas he turns them into the track in no time. Time flies in the studio thanks to the great vibe, and in the end the result (whether the song gets released or not) always matches exactly what I had in mind before we hit record.”</blockquote><figcaption><strong>Francesco Grillo</strong>Mancho, artist</figcaption></figure>
+<figure class="spot"><blockquote>“I’ve had the chance to work with Nicolò Paracchini on several professional projects over the years, and every time he’s proven to be reliable, highly skilled, and extremely detail-oriented. His ability to really listen and offer the right guidance means you always get the best out of a production. What truly sets him apart from many other studios is the passion he brings to every project: he’s not chasing the ‘theoretically perfect’ solution, but the one that feels right and authentic for the artist’s needs, backed by years of research and over a decade of experience in the field.”</blockquote><figcaption><strong>Axel Munoz</strong>Subhuman Hordes, band</figcaption></figure>
     </div>
+    <div class="car-ctl"><div class="dots"></div><div class="arrows"><button type="button" data-d="-1" aria-label="Previous review">‹</button><button type="button" data-d="1" aria-label="Next review">›</button></div></div>
   </div>
-</section>
+</div></section>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap">
-    <div class="intro-row"><h2>What it’s like to work with me</h2></div>
-    <div class="quotes">
-<figure><blockquote>“His services offer not only technical professionalism but also incredible creative support, shaping the song in every aspect.”</blockquote><details><summary>Read the full quote</summary><p>“Working with Nicolò was an excellent choice. His services offer not only technical professionalism but also incredible creative support, shaping the song in every aspect. His skills and creative input were essential to the Unborn project. Highly recommended if you’re looking for quality and real production support for your music.”</p></details><figcaption><strong>Stefano Muccio</strong><br><span>Unborn</span></figcaption></figure>
-<figure><blockquote>“He consistently delivered solid, polished work with great attention to detail.”</blockquote><details><summary>Read the full quote</summary><p>“I worked with Nicolò Paracchini on several KR Games projects, where he mainly handled audio design, video and art. His contributions had a big impact on the overall look and feel of the games, and he consistently delivered solid, polished work with great attention to detail. Nicolò is also one of those people who is a pleasure to work with: reliable, easy to communicate with, and always open to feedback. He brought a positive attitude to the team, and I will for sure work with him on future projects.”</p></details><figcaption><strong>Roberto Comella</strong><br><span>KR Games</span></figcaption></figure>
-<figure><blockquote>“Patient, endlessly creative, and deeply human in the way he works with others.”</blockquote><details><summary>Read the full quote</summary><p>“He’s the best person I could have ever wished for to carry a project forward with: patient, endlessly creative, and deeply human in the way he works with others. Always available, ready to spend the whole night working if needed, and able to solve any problem you put in front of him, no matter how complex.”</p></details><figcaption><strong>Diego Correnti</strong><br><span>Non Succede Mai Niente</span></figcaption></figure>
-<figure><blockquote>“Orchestral arrangements with harmonically perfect writing, plus years of experience in project management with a strong specialization in professional audio.”</blockquote><figcaption><strong>Alessandro di Cursi</strong><br><span>Suicide Emotions</span></figcaption></figure>
-<figure><blockquote>“Whenever I bring specific ideas he turns them into the track in no time.”</blockquote><details><summary>Read the full quote</summary><p>“Working with Nicolò is effortless because we lock in instantly, and whenever I bring specific ideas he turns them into the track in no time. Time flies in the studio thanks to the great vibe, and in the end the result (whether the song gets released or not) always matches exactly what I had in mind before we hit record.”</p></details><figcaption><strong>Francesco Grillo</strong><br><span>Mancho</span></figcaption></figure>
-<figure><blockquote>“Every time he’s proven to be reliable, highly skilled, and extremely detail-oriented.”</blockquote><details><summary>Read the full quote</summary><p>“I’ve had the chance to work with Nicolò Paracchini on several professional projects over the years, and every time he’s proven to be reliable, highly skilled, and extremely detail-oriented. His ability to really listen and offer the right guidance means you always get the best out of a production. What truly sets him apart from many other studios is the passion he brings to every project: he’s not chasing the ‘theoretically perfect’ solution, but the one that feels right and authentic for the artist’s needs, backed by years of research and over a decade of experience in the field.”</p></details><figcaption><strong>Axel Munoz</strong><br><span>Subhuman Hordes</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="band dark" id="contact">
-  <div class="wrap contact">
-    <div>
-      <h2>Tell me what you’re working on</h2>
-      <p class="lead" style="margin-top:1.2rem">If it’s a mix, include a link to the track and I’ll tell you what I’d change.</p>
-      <div class="direct"><a href="mailto:nicoloparacchini@gmail.com">nicoloparacchini@gmail.com</a><a href="tel:+393920206251">+39 392 020 6251</a></div>
-    </div>
-    <form class="form" id="contact-form" action="https://formspree.io/f/xvgqdvor" method="POST">
-      <div class="half"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
-      <div class="half"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-      <div><label for="project">What do you need?</label><select id="project" name="project"><option>Mixing or mastering</option><option>Recording or production</option><option>Podcast</option><option>Game audio</option><option>Something else</option></select></div>
-      <div><label for="link">Link to a track, video or game (optional)</label><input id="link" name="link" inputmode="url"></div>
-      <div><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea></div>
-      <div class="hp" aria-hidden="true"><label>Leave empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-      <button class="btn btn-main" type="submit">Send message</button>
-      <p class="status" role="status"></p>
-    </form>
-  </div>
-</section>
+<section class="band" id="contact" style="padding-top:0"><div class="wrap contact">
+  <div class="rv l"><h2>Let’s work together</h2><p class="lead">Tell me what you’re working on. If it’s a mix, include a link to the track and I’ll tell you what I’d change.</p>
+    <div class="direct"><a class="btn" href="mailto:nicoloparacchini@gmail.com">nicoloparacchini@gmail.com</a><a class="btn" href="tel:+393920206251">+39 392 020 6251</a></div></div>
+  <form class="form rv r" id="contact-form" action="https://formspree.io/f/xvgqdvor" method="POST">
+    <fieldset><legend>What do you need?</legend><div class="picks"><label><input type="radio" name="project" value="Mix or master" checked><span>Mix or master</span></label><label><input type="radio" name="project" value="Recording"><span>Recording</span></label><label><input type="radio" name="project" value="Podcast"><span>Podcast</span></label><label><input type="radio" name="project" value="Game audio"><span>Game audio</span></label><label><input type="radio" name="project" value="Something else"><span>Something else</span></label></div></fieldset>
+    <div class="half"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+    <div class="half"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div><label for="link">Link to a track, video or game (optional)</label><input id="link" name="link" inputmode="url"></div>
+    <div><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea></div>
+    <div class="hp" aria-hidden="true"><label>Leave empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn btn-main" type="submit">Send message</button>
+    <p class="status" role="status"></p>
+  </form>
+</div></section>
 </main>
 <footer class="site-foot">
   <div class="wrap">
